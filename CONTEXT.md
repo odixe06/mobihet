@@ -17,15 +17,15 @@ Account dùng được theo roster credential local. [Backup](docs/operations/ba
 ## Quy tắc đang dùng
 
 - [Protocol](docs/research/protocol.md) đồng nhất; headline round50, không best-round/HP qua test; audit đủ10metric và guard phụ.
-- Core/CBB/KM50 là đối chứng lịch sử, không thay số T3. Baseline SCAFFOLD loại.
-- Giữ verdict cũ; không đổi tên nhánh FAIL để chạy lại. Mixed-model/SecAgg/DP chưa được chứng minh.
+- Baseline SCAFFOLD đã loại. Các đối chứng Core/CBB/KM50 nằm trong archive.
+- Giữ verdict screening theo gate đã khóa. MobiHet DT mixed theo dõi trong bàn giao. SecAgg/DP chưa có kết quả xác nhận.
 - COMPLETE/exit0 không thay artifact audit; không sửa source/ledger worker đang sở hữu; không xóa artifact/cache.
 
 | Cần biết | Mở |
 |---|---|
 | Job/owner/bước tiếp/việc tay | [Continue duy nhất](docs/operations/continue.md) |
 | Bộ sinh synthetic rẻ hơn (GEN) đang ở đâu? | [GEN](docs/research/screening-gen.md) |
-| Xây lại phương pháp và những gì đã thử | [Sổ tay](docs/research/method-building-brief.md), [LA](docs/research/screening-la.md), [FB-L](docs/research/screening-fbl.md), [FB](docs/research/screening-budget.md), [Lite2](docs/research/screening-lite2.md), [tried index](docs/research/tried-methods-index.md) |
+| Xây lại phương pháp và những gì đã thử | [Sổ tay](docs/research/method-building-brief.md), [chỉ mục](docs/research/tried-methods-index.md) |
 | Compute đo thế nào (useful/executed/tổng) | [Compute harness](docs/research/compute-harness.md) |
 | Ablation DT và compute? | [G0/NB/NC](../experiment/docs/research/mobihet-ablation.md) |
 | Kết quả trước DT? | [Archive MobiHet](archive/mobihet-pre-dt/README.md) |
