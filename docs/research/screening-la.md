@@ -107,4 +107,4 @@ nhiễu (τ-scale là dò HP; prior lúc suy luận, LA trên synthetic/Q thuộ
 ablation A3 đã audit ở repo `~/project/experiment`, kiểm lại từ CM/log, cộng 3 seed chạy mới (BERT s43, CNN-BiGRU s43,
 mixed-case1 s41). Ablation A1/A2/A4 chạy lại trên nền mới. L4 có LA và ablation L4 chuyển vào
 [archive/l4-la-20261124](../../archive/l4-la-20261124/README.md). Kết quả và chi phí hiện hành:
-[MobiHet](../../../experiment/docs/research/mobihet.md).
+[MobiHet](../../../experiment/docs/trial/mobihet.md).

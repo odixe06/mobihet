@@ -1,13 +1,14 @@
-# Index phương pháp đã thử — cập nhật 24/11/2026 (MobiHet = L4 bỏ LA)
+# Index phương pháp đã thử — cập nhật 01/12/2026 (MobiHet = L4 bỏ LA; GEN đang chạy)
 
 Mỗi dòng là một study: thử cơ chế gì, kết quả, mở đâu. Bảng theo **họ cơ chế** và lý do đóng ở [sổ tay](method-building-brief.md) §4;
 bài học dùng lại ở [LESSONS](../../LESSONS.md). Trước khi đề xuất mới: tìm cơ chế ở đây, không mở lại họ đã đóng bằng tên mới.
 Verdict giữ nguyên như lúc đóng; số ở doc gốc. Trạng thái: **nhận** = trong T3 (nền CBB) · **đóng** = FAIL/dừng · **chạy** = đang chạy.
 
-## Hiện hành — T3 trên nền CBB (v4, DAGSNet W1, 5.343 xe; sim = fold val 200 xe r20)
+## Hiện hành — MobiHet và các study dẫn tới nó, trên nền CBB (v4, DAGSNet W1, 5.343 xe; sim = fold val 200 xe r20)
 
 | study | cơ chế / arm | kết quả | doc |
 |---|---|---|---|
+| GEN (30/11–01/12) | bộ sinh rẻ hơn: D sinh theo nhu cầu, pool chung một lần P16–P256 (+P1024 sim), pool rút lại mỗi 10 round, H1 nhãn theo lớp khó (Q), H2 nhãn theo lớp xe vắng; DAGSNet/TabM/SAE/MLP s42 | **chạy (D)**: compute D 0,935–0,986× (từ 1,05–1,47×), Δ C0 full s42 −.0002…+.0005, giữ hạng 4/4 backbone; TabM/MLP PASS, SAE/DAGSNet chờ s43. **Pool đóng** (DAGSNet P64 −.024, P256 −.014; SAE tụt 2 hạng). **H1/H2 đóng** (sim SAE −.0023/−.0036). Bậc 2 (01/12): sim DT/DR2/DR3/LR32 PASS, **LR8/DG đóng** (MLP −.0024/−.0070); ngưỡng loss DA vô hiệu (tỉ lệ loss tái dùng ≈ 1) → đo trần DR5/DR10; full-scale wave 3–4 chạy | [GEN](screening-gen.md) |
 | LA (24/11) | bỏ LA (A3) hoặc chỉ che lớp vắng bằng shift L4 (A3m) / mask (A3x), DAGSNet sim 200 xe, seed 42/43 | 8/8 audit PASS r20. **Chọn A3**, Macro TB .909871 (+.000720 vs L4). A3m/A3x FAIL (−.000858/−.001255 vs A3), đóng nhánh pilot. **Owner 24/11: A3 = MobiHet chính**, L4 có LA vào archive | [LA](screening-la.md) |
 | FB-L (18–19/11) | chọn dòng thật theo CE cũ trong ngân sách FB (top/prop/Q tách), engine `compact` (executed 0,997×/1,001×), sim DAGSNet + BERT seed42 | sim 17/17 audit PASS; **6/6 ứng viên PASS cả hai model**; chọn **P4** (ΔTB vs S0 DAGSNet −.0047 / BERT −.0024; vs nền +.0017 / +.0081), L4 sát (−.0047/−.0026); lợi dồn lớp 13 (BERT +.10). **Pilot full-scale r20 (19/11): 12/12 audit PASS, 6/6 arm PASS cả hai model** (ΔTB vs T3 −.0036…−.0048), chọn **L2** (mean ΔTB −.0038; L4 −.0039, chênh trong nhiễu); r50 chờ owner | [FB-L](screening-fbl.md) |
 | FB (Fixed-row-budget) | thay dòng thật xe lớn bằng synthetic, compute ≤1,01×; F0/R48/N1–N4/Z0/ZK, DAGSNet sim seed42 | sim 8/8 audit PASS; N2/N4 PASS, N1/N3 FAIL; chọn N4 (ΔTB −.0064, cost 1,000×); Z0/ZK sụp đổ (−.033/−.028); **đóng:** 8 synthetic M/L đổi lấy dòng thật (N1/N3), bỏ synthetic kể cả + distillation Q trên dòng thật (Z0/ZK); pilot N4 + N2 DAGSNet/BERT r20 đã push 17/11 | [FB](screening-budget.md) |

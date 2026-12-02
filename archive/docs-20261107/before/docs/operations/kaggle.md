@@ -43,7 +43,7 @@ python .agents/skills/kaggle-training-notebook/scripts/kaggle_account.py quota
 ## Account
 
 16 account đã lưu credential (ngoài repo, `~/.kaggle/accounts/`, thư mục 0700, token 0600; không ghi token/email vào docs):
-accanniez, anhtruong1909, annhannh331, annhtnt, catbaochau, dinhan25, khanhmay0304, minhtran0601, minhtriethihi, minhtrit06,
+retired-account-redacted, anhtruong1909, annhannh331, annhtnt, catbaochau, dinhan25, khanhmay0304, minhtran0601, minhtriethihi, minhtrit06,
 nguyenminhtran060113, odixe0502, odixeuit, takids1909, thuyanh316, trietbackup.
 
 | lưu ý | account |

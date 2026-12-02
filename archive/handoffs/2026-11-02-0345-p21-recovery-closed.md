@@ -15,7 +15,7 @@ Xem: `tail -n 200 -F -- /home/odixe/project/mobihet/runs/q-study/worker.log`.
 [Thiết kế Q](../research/screening-q20.md), [manifest](../research/q20-launch.json):16run/8cell×seed42/43,
 stream/querycontrol/mixedclass/mixedinput/inputsqrt/real/margin/strength. Full5343/W1/20round/cosine50,
 train+val/protocol không đổi,64synthetic; chưa utilityQ hoặc validationqualityweight.
-Cap6h/run từ logcontrolP max4.534h;96h+15%=110.4h.15account, dinhan25 hai slot; accanniez/P21 bị loại khỏi Qallocation.
+Cap6h/run từ logcontrolP max4.534h;96h+15%=110.4h.15account, dinhan25 hai slot; retired-account-redacted/P21 bị loại khỏi Qallocation.
 
 Worker sở hữu `runs/q-study` (trừ preflight/inventory đã đóng), `artifacts/q20`, runtime11overlay trong manifest
 và scripts launch/audit/worker đang dùng: không sửa nóng. Đã kiểm16/16pushreceipt/notebookSHA;
@@ -60,7 +60,7 @@ ownerthread `01a18d65-e3b8-73f1-80b6-7b66531915da`, deliveryqueue(auto), viewer 
 State `/home/odixe/.codex/long-jobs/jobs/kaggle-p21-recovery20-20261101/state.json`;
 log `/home/odixe/project/mobihet/runs/p-study/recovery-p21/worker.log`.
 Xem log đã đóng: `tail -n 200 -- /home/odixe/project/mobihet/runs/p-study/recovery-p21/worker.log`.
-Exactref `accanniez/mh-p21-hybrid-s43-recovery1/1`, [manifest](../research/p21-recovery-launch.json), sameHP,
+Exactref `retired-account-redacted/mh-p21-hybrid-s43-recovery1/1`, [manifest](../research/p21-recovery-launch.json), sameHP,
 8overlay cũ + guard; fresh r1→20/cosine50/5343/W1, không resume hoặc numericalrootcausefix.
 `runs/p-study/recovery-p21/complete.json` và reportSHA đã kiểm lại bằng actualartifact;
 `runs/p-study/analysis-p21-recovery/verification.json` khóa46sourcefile/20snapshot/20proxystrictrebuild/CM/guard.
@@ -77,7 +77,7 @@ Preflightcallback`4b9b74d31930` đã ack ở `runs/p-study/callbacks/preflight-p
 
 ## P21 — giữ bằng chứng sự cố gốc
 
-Original `accanniez/mh-p21-proxy-hybrid-s43/1` rank0 compilegateNaN→eager, probabilityupload nonfinite trước r1,
+Original `retired-account-redacted/mh-p21-proxy-hybrid-s43/1` rank0 compilegateNaN→eager, probabilityupload nonfinite trước r1,
 không CM/snapshot/resume; giữ47source/outputfile tại `runs/p-study/failure-p21/`.
 Localprobe và T4probe1round chưa tái hiện lỗi; recovery20round compiledPASS vẫn chưa chứng minh nguyên nhân đã sửa.
 [Hồ sơ sự cố/probe/retry](../research/p20-numerical-incident.md), [kết quả recovery](../research/results-p21-recovery.md).

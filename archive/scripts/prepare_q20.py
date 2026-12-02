@@ -28,7 +28,7 @@ def main():
     suites = ET.parse(OUT / "tests.xml").getroot().findall("testsuite")
     assert sum(int(s.attrib["tests"]) for s in suites) >= 35 and all(int(s.attrib["failures"]) == int(s.attrib["errors"]) == 0 for s in suites)
     quota = json.loads((OUT / "quota.json").read_text())
-    eligible = sorted([q for q in quota["accounts"] if q["user"] != "accanniez" and not q["active_recent"]
+    eligible = sorted([q for q in quota["accounts"] if q["user"] != "retired-account-redacted" and not q["active_recent"]
                        and not q["unknown_recent"] and q["gpu_left"] >= CAP * 1.15], key=lambda q: -q["gpu_left"])
     # One slot per owner first; only then consume an owner's second fully budgeted slot.
     owners = [q["user"] for q in eligible] + [q["user"] for q in eligible if q["gpu_left"] >= 2 * CAP * 1.15]

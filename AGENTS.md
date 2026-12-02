@@ -89,6 +89,7 @@ Trước khi làm, gọi skill khớp với việc; nhiều việc khớp nhiề
 |---|---|
 | bắt đầu phiên / sau tóm tắt, collect + audit kết quả, khóa cổng, cập nhật results/bàn giao | `federated-experiment-workflow` |
 | sinh notebook, upload dataset nguồn/checkpoint, quota, push kernel, nối tiếp session, pull output | `kaggle-training-notebook` |
+| Kaggle MCP (`mcp__kaggle__*`), đổi account MCP, đọc status/quota qua MCP, ghi qua MCP | `kaggle-mcp` |
 | theo dõi run đang chạy, health, tiến độ W&B | `wandb-training-monitor` |
 | tối ưu tốc độ code train (workers, compile, host sync, benchmark), test tương đương | `federated-training-speed` |
 | sắp xếp CONTEXT/docs/knowledge, quyết định đặt thông tin ở đâu | `context-hub` |
@@ -114,3 +115,5 @@ Trước khi chạy job nền hoặc chờ kernel, đọc skill **`codex-long-jo
 - Khi nhận completion: đọc state + log, kiểm artifact thực và số round đã khóa; tiếp tục đúng phần việc đã được ủy quyền,
   hoặc báo blocker cụ thể. Exit0/completion không thay artifact audit.
 - Chỉ hủy job khỏe khi owner yêu cầu rõ; dùng controller để hủy cả process group theo skill.
+
+- **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.

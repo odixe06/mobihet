@@ -66,7 +66,7 @@ A pulled notebook with zero rendered outputs is a signal, not a file to quietly 
 1. **Bulk output: prefer `scripts/pull_kernel_output.py` for complete multi-page collections.**
    ```bash
    python .agents/skills/kaggle-training-notebook/scripts/kaggle_as.py <owner> -- \
-     python .agents/skills/kaggle-training-notebook/scripts/pull_kernel_output.py <owner>/<slug> -p <dest> -j 16 [--pattern REGEX]
+     python .agents/skills/kaggle-training-notebook/scripts/pull_kernel_output.py <owner>/<slug> -p <dest> -j 64 [--pattern REGEX]
    ```
    Current baseline (2026-10-27): Kaggle CLI **2.2.5** streams/resumes downloads, checks HTTP
    status/size and uses a finite read timeout. Explicit kernel versions are honored. Its output command
@@ -97,10 +97,12 @@ A pulled notebook with zero rendered outputs is a signal, not a file to quietly 
    number of open connections** until the local link saturates (~32 here). Small files (json/npy of a few KB) are
    latency-bound: 49 files took 26 s at `-j 1` vs 10 s at `-j 16`, mostly listing + auth overhead.
 
-   **Several kernels / accounts at once:** one process per kernel, each launched through `kaggle_as.py <its owner>`
-   (credentials are per process, nothing is switched, so owners never mix). Budget ~32 connections in total and split
-   them: 1 kernel → `-j 32`; 2 kernels → `-j 16` each; 4 kernels → `-j 8` each. More processes than that only adds
-   listing/auth overhead and contention. Disk: check free space for the sum of all pulls first.
+   **Owner policy 20/11/2026: always pull at the maximum thread count, for the highest speed.** The helper defaults to
+   `-j 64`; never pass a lower `-j` and never split a connection budget between kernels. Several kernels / accounts at
+   once: one process per kernel, each launched through `kaggle_as.py <its owner>` (credentials are per process, nothing
+   is switched, so owners never mix), each at `-j 64`, all started together. Above link saturation extra connections
+   cost nothing measurable; fewer leave speed unused. A pull of a few small files is bound by listing/auth, not threads.
+   Disk: check free space for the sum of all pulls first.
 
    **Collectors running in parallel must not share an in-memory ledger.** A collector that reads `inventory.json` once
    and rewrites the whole dict after each arm will erase entries written meanwhile by another stream (Build9-P,
@@ -191,6 +193,41 @@ archive. The CLI can exit successfully with files still missing: compare the loc
 against expected round artifacts, then repeat the same pull for missing files. Recheck the
 inventory instead of trusting exit status. Verify all 10 metrics in JSON/CSV as specified in
 [`metrics.md`](metrics.md), including every round that will appear in `report.md`.
+
+## Batch collector
+
+Pull and audit as soon as completion is verified. If the run needs a continuation, record the predecessor's
+completion time with its exact ref for [the 15-minute wait before push](../SKILL.md#shared-kernel-push-limit).
+
+Written before the batch's first push, started detached right after it (`nohup setsid … &`, so it outlives the agent
+session; a reboot still kills it: check its pid file and log at session start and restart it). The agent reads its
+state file instead of polling Kaggle itself.
+
+- **Input:** an active list the agent appends to on every push (`owner/slug`), resolved to the exact version from the
+  push ledger's last successful reply. A re-push after a cancel is a new exact ref and is picked up on the next pass.
+- **Poll:** every 20 min, read-only status of every non-final exact ref, a few threads, 3 attempts; `QUERY_ERROR` leaves
+  the ref unchanged. Log only transitions.
+- **Terminal (COMPLETE/ERROR):** pull with `pull_kernel_output.py -j 64` into an `owner/slug`-specific directory
+  (skip checkpoints unless the next session needs them locally), run the project's auditor, and record a result row only
+  for an audited endpoint at its target round. A pilot passes at its own `stop_after`; a session stopped short of its
+  target is marked `NEEDS_CONTINUATION` for the owner; a failed audit is marked `FAILED` with its log. Neither is retried.
+  At most 2 audits at once (RAM). Cancelled refs are logged, not pulled.
+- **One pull per exact ref:** an exclusive `flock` (a second instance or a manual collect exits at once), the active list
+  de-duplicated (`owner/slug` and `owner/slug/N` are one kernel), state keyed by exact ref and written atomically after
+  each collect, and a ref whose pull already holds a passing audit of that exact ref marked PASS without pulling. While it
+  runs, collect through it (`--collect <ref>`), never with a parallel hand pull.
+- **Output:** a state file (`status`, `audit`, `last_round`, endpoint metric), one log per ref, PASS refs removed from the
+  active list. Re-recording must be idempotent (one row per arm/seed/view/round; a conflicting row is an error).
+- **Hand-off to the working session:** a final endpoint (audited and recorded at the target round) ends there, with no
+  agent involvement. A ref that needs **continuation** (last committed round below the run's target: a pilot, a budget
+  stop, an ERROR with an audited prefix) or a FAILED audit is appended once to an events file (`ref`, action
+  `continue_session` / `inspect_failure`, audited round, metric). The agent session runs a waiter as its own background
+  task: it reads only that local file, exits when unacknowledged events appear (and when the collector's pid is gone),
+  and that exit wakes the agent. The agent then continues each session (or inspects the failure) under the owner's
+  current launch authorization, acknowledges the events, and re-arms the waiter. A pause the owner set ("hold
+  continuation") holds: report the events and wait.
+- **Verify before relying on it:** run its collect path once on already-audited refs (pilot, continuation, full run):
+  results files must be byte-identical afterwards. Then start it and read its first pass.
 
 ## Incremental pulls
 

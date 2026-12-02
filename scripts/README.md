@@ -29,5 +29,5 @@ Tên study cũ dưới đây vẫn được driver/test/helper đang giữ impor
 `analyse_f50.py`, `analyse_m20.py`, `audit_b18.py`, `audit_f50.py`, `audit_m20.py`, `audit_r20.py`, `audit_uplink.py`, `audit_w20.py`, `audit_y50.py`, `b18_partition.py`, `build_sessions.py`, `check_screening_startup.py`, `direct_generator.py`, `f50_common.py`, `launch_repeat20.py`, `marginal_copula_generator.py`, `marginal_direct_generator.py`, `measure_bootstrap_codec.py`, `p20_common.py`, `preflight_f50.py`, `preflight_q20.py`, `preflight_r20.py`, `preflight_w20.py`, `probe_attack_twins.py`, `probe_pair_generator.py`, `q20_common.py`, `run_f50.py`, `run_p21_recovery.py`, `run_w20.py`, `run_y50.py`, `stage_r20_input.py`, `standard_copula_generator.py`, `w20_common.py`, `x20_common.py`, `y50_common.py`.
 
 [Migration manifest](../archive/operations-20261116/migration.json) ghi mọi script dời/giữ và hash;
-`core/`, `methods/`, `tests/`, notebook, runs/artifacts và DVC metadata giữ nguyên.
+`core/`, `methods/`, `tests/`, notebook, runs/artifacts giữ nguyên (DVC đã gỡ 26/11).
 Npy cache canonical theo `runs/w-study/builder.json`; workspace DVC partial xem [backup](../docs/operations/backup.md).

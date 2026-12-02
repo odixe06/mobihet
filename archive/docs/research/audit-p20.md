@@ -25,7 +25,7 @@ Audit31run đã chạy lại đầy đủ sau sửa checker; **không sửa arti
 
 ## Run thiếu và giới hạn
 
-P21 `accanniez/mh-p21-proxy-hybrid-s43/1`: source/config/log đầy đủ nhưng không CM/snapshot/round hoặc resume checkpoint.
+P21 `retired-account-redacted/mh-p21-proxy-hybrid-s43/1`: source/config/log đầy đủ nhưng không CM/snapshot/round hoặc resume checkpoint.
 Xác suất upload không hữu hạn trước aggregation/fitproxy r1; [sự cố](p20-numerical-incident.md).
 Probe T4 sau đó qua1round không thay P21benchmark; C10 vẫn chỉ có seed42, không nội suy seed43 hoặc gọi pairedPASS.
 

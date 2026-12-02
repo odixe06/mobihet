@@ -126,7 +126,7 @@ Bootstrap340663,237B/xe (up98942,875 + down241720,362); online20round7575,610B/x
 `t_train`5,8427h vs5,9499h (−1,8%); p10 .734552 (Δ−.002985).
 Audit bounded r1–20/CM-support/10metric/LR/HP/source/finite PASS, mỗi client có appliedstep;
 đã chạy lại bounded auditor độc lập trong phiên tổng hợp brief. Pull không có state2rank, không claim fullresumeaudit.
-[Receipt BERT](../../../fl_veremi_bert/runs/lite2-pilot/audit.json); [10metric hai model](../../task_brief.md) §13.
+[Receipt BERT] (`fl_veremi_bert/runs/lite2-pilot/audit.json`, repo đã xóa local, file không có trên GitHub); [10metric hai model](../../task_brief.md) §13.
 
 **Full DAGSNet B+U1 seed42 r50 — PASS theo gate Lite2 cũ** (17/11, thu output và audit sau khôi phục watcher).
 [Receipt audit + 10 metric](lite2-dagsnet-r50-audit.json): đủ r1–50, prefix r1–20 trùng pilot; source/HP/LR/CM-support/finite/applied-step PASS.

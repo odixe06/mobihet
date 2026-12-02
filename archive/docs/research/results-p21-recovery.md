@@ -4,7 +4,7 @@
 Xe<256mẫu chưa hơn proxy/ensemble nhất quán. Chưa chọn hybrid làm phương pháp chính hoặc tăng lực KD cho mọi xe.
 
 Đây là bổ sung cho [phân tích P20 ngày01/11](../../../docs/research/results-p20.md), không ghi đè artifact, closure hoặc báo cáo cũ.
-OriginalP21 vẫn FAIL trước r1; `accanniez/mh-p21-hybrid-s43-recovery1/1` là P21R1/logicalP21/C10seed43,
+OriginalP21 vẫn FAIL trước r1; `retired-account-redacted/mh-p21-hybrid-s43-recovery1/1` là P21R1/logicalP21/C10seed43,
 fresh r1–20, không resume. Kết hợp31run cũ với recovery: đủ32logicalarm/16cell×2seed tại endpoint20.
 
 ## Audit và phạm vi

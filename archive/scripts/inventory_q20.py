@@ -23,8 +23,8 @@ def main():
     assert ka.active_user() == "dinhan25"
     def inventory(owner):
         q = ka.account_quota(owner)
-        if owner == "accanniez":
-            q.update(active_recent=["accanniez/mh-p21-hybrid-s43-recovery1/1"], unknown_recent=[], excluded="P21 owned by another active worker")
+        if owner == "retired-account-redacted":
+            q.update(active_recent=["retired-account-redacted/mh-p21-hybrid-s43-recovery1/1"], unknown_recent=[], excluded="P21 owned by another active worker")
             return q
         cmd = [sys.executable, str(SKILL / "kaggle_as.py"), owner, "--", sys.executable, str(ROOT / "scripts/kaggle_cli_bounded.py")]
         p = subprocess.run(["timeout", "90s", *cmd, "kernels", "list", "--mine", "--sort-by", "dateRun", "--page-size", "10", "--csv"], capture_output=True, text=True)

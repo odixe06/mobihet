@@ -1,5 +1,6 @@
 # Bài học vận hành còn dùng
 
+- 02/12: push GEN lỗi DNS trước `SaveKernel`: kiểm exact ref theo owner và SHA notebook. Sau khi kiểm ref chưa được tạo, giữ hàng pending qua cooldown và tiếp tục các hàng khác. Nếu phiên bản còn chưa rõ thì giữ hàng để đối soát. Wave kế phải chờ state của job resume, vì state job cũ vẫn là failed.
 Đọc sau [CONTEXT](../../CONTEXT.md). Job sống: [continue](continue.md); quy trình: [Kaggle](kaggle.md),
 [backup](backup.md); triệu chứng runtime: [sổ lỗi](notebook-errors.md).
 Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operations-20261116/before/docs/operations/lessons.md).
@@ -20,9 +21,14 @@ Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operatio
 - Dataset nhiều file phải hết pagination. Kaggle có thể tự giải nén zip; kiểm member path và SHA, không upload lại vì tên archive tải404.
 
 ## Push, resume và audit
+- 24/11 chiều: `kernels list --mine --csv` có dòng placeholder `[Private Notebook]` với ref và author rỗng. Bỏ đúng dòng placeholder khi kiểm slot; vẫn đối chiếu exact ref đã push và kiểm quota live.
 - 24/11: `kernels list --mine` (inventory `active_recent`) không thấy mọi session GPU đang chạy. 13 account báo 0 kernel chạy nhưng
   chỉ nhận 1 push, cái thứ hai bị từ chối "Maximum batch GPU session count of 2 reached". Lời từ chối rõ ràng = không tạo kernel:
   đổi tên intent/log thành `*.failed-<owner>` rồi push sang account khác (`run_sim_la.py relaunch`). Không coi slot từ listing là chắc chắn.
+- 24/11: quota report trừ reservation của session đang chạy khỏi `gpu_left` (`gpu_reserved` ≈ 11–12 h dù account chạy 1 hay 2
+  kernel), rồi cắt về 0: aligatorr 30 → 17,25 + 11,36 reserved sau 0,9 h chạy; heykewtiie còn ~3 h thật nhưng báo 0 + 11,76.
+  Giờ thật còn lại = `gpu_left + gpu_reserved` chỉ khi `gpu_left > 0`; `gpu_left = 0` khi đang chạy = chưa biết, tính 0 khi lập lịch.
+  Kernel của project khác trên cùng account giữ slot và ăn quota ngoài lịch (kernel `mix128-*` trên nocknnock/noopthinh).
 
 - Credential process-scoped; quota/slot đọc live trước push. Account có quota chưa bảo đảm cấp GPU; dự án khác có thể cùng dùng account.
 - **Sự cố Kaggle 17/11 là lỗi mạng chập chờn/timeout**, gây quota `ConnectTimeout` và status `QUERY_ERROR`;
@@ -96,3 +102,26 @@ Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operatio
 - 20/11: dataset Kaggle tạo từ thư mục có hàng nghìn file nhỏ (`inductor-cache/` 5.581 file trong output phiên) upload báo thành công
   nhưng không bao giờ được tạo (status 403, `datasets list --mine` rỗng) — lặp lại trên 2 account. Chỉ đóng gói file cần resume
   (state, rounds, config, cms); thấy 403 sau "being created" quá 10 phút ⇒ kiểm số file trước khi đổi account.
+
+- 30/11: 28 push trong 3 phút, slug gần trùng (`<model>-mhgen-<arm>-s42`) trên 14 account ⇒ phần lớn nằm QUEUED, owner cancel.
+  Quy tắc mới (skill kaggle-push + `push_guard.py`): 10 phút/account, 1 phút giữa mọi push, slug/title khác hẳn nhau (cả giữa seed),
+  kernel thứ 2 của account chỉ sau khi kernel đầu RUNNING. Dispatcher tuần tự: `runs/gen-full/dispatch2.py`.
+- 30/11: guard coi state của **boot trước** là "không rõ" ⇒ chờ đủ interval cho từng account; push tuần tự 10 account mất ~100 phút.
+  Sửa: boot cũ (hoặc mốc monotonic ở tương lai) dùng mtime của file state. Kiểm `~/.kaggle/kernel-push-locks/*.state` khi push chờ lâu.
+- 30/11: `kill -- -<PGID dispatcher>` không giết `timeout`/kaggle con (nhóm riêng); dừng thêm theo PID con (`pgrep -P`).
+  Lại tự giết shell bằng `pkill -f` có mẫu nằm trong chính dòng lệnh (exit 144): chỉ dừng theo PID/PGID đã ghi.
+- 01/12: collector pull 2 kernel song song `-j 64` ⇒ 2/11 ref `ConnectTimeout` (introspect/list output), watcher ghi `FAILED`
+  và **không thử lại** ref đó. Đọc `watch-logs/` trước khi coi là lỗi kernel; thu lại bằng `collect(ref)` của chính watcher, giữ state.
+- 01/12: collector nền `watch.py` mất sau lượt 18:27 không để dòng `CRASH` (process bị giết từ ngoài, vd theo phiên); 3 kernel
+  DAGSNet COMPLETE nằm chờ 4 h. Đầu phiên kiểm `ps -p $(cat watch.pid)` trước khi tin collector còn chạy; thu bằng `watch.py --once`.
+  02/12: lặp lại (mất sau lượt 06:17, không CRASH, nguyên nhân chưa xác minh) ⇒ coi collector nền là không bền qua phiên.
+- 01/12 (owner): roster Kaggle = account còn credential/token trong `~/.kaggle/accounts/` và `~/.kaggle/accounts-veremi/`.
+  Account bị gỡ khỏi máy là không còn truy cập; không ghi danh sách account lỗi/khóa vào docs sống.
+- 01/12: dời thư mục batch giữa repo (`experiment/runs/gen-*` → `mobihet/runs/`): script batch dùng `HERE.parents[1]` làm gốc repo
+  cho code (`scripts/`, `notebooks/`, skill) ⇒ phải đổi sang đường dẫn tuyệt đối của repo code, giữ output theo `HERE`. Dừng job đang
+  ghi vào thư mục trước khi dời (queue đã dừng theo PGID + PID con `timeout`), chạy lại thì count đã xong được skip.
+- 02/12: push trả `ConnectTimeout` (SaveKernel hoặc GenerateAccessToken) = request chưa tới Kaggle. Kiểm `kernels status owner/slug`:
+  `Permission 'kernels.get' was denied` ⇒ kernel không tồn tại, push lại cùng slug an toàn. Dispatcher không được đánh dấu cả wave
+  `stopped` vì lỗi mạng tạm (09:04–09:07 hai push liền lỗi rồi tự hết).
+- 02/12: mạng tới `api.kaggle.com` rớt ngắt quãng (~1/5 kết nối, cả ngày). Pull `-j 64` gần như chắc dính một kết nối lỗi ⇒ rc 1;
+  pull resumable nên collector phải tự thử lại (đã đặt ≤ 10 lần/ref). Collector/dispatcher chạy `setsid` để sống qua phiên Claude.

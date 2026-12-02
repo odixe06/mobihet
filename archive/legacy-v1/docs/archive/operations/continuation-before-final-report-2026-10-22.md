@@ -69,8 +69,8 @@ và đọc cổng.)
 - Owner còn dùng Kaggle cho dự án khác: quota hụt bất thường là do dự án đó. `kaggle_account.py quota` đã trừ phần giữ chỗ của
   session đang chạy (trietbackup 0h lúc 10:20Z khi chạy 2 notebook là bình thường).
 - Quota live 22/10 00:15Z (trước push zk): minhtrit06 14,8 · odixeuit 13,2 · takids1909 7,1 · anhtruong1909 6,9 · minhtran0601 5,5 · minhtriethihi 5,2 ·
-  thuyanh316 4,2 · odixe0502 4,2 · annhtnt 2,9 · dinhan25 1,9 · annhannh331 1,4 · trietbackup 1,2 · catbaochau/nguyenminhtran060113/accanniez ~1,05 · khanhmay0304 0. Reset 24/10 00:00Z.
-  Cache K100: accanniez, anhtruong1909, catbaochau, khanhmay0304, minhtrit06, nguyenminhtran060113, takids1909, trietbackup (`artifacts/fixture-cache/`).
+  thuyanh316 4,2 · odixe0502 4,2 · annhtnt 2,9 · dinhan25 1,9 · annhannh331 1,4 · trietbackup 1,2 · catbaochau/nguyenminhtran060113/retired-account-redacted ~1,05 · khanhmay0304 0. Reset 24/10 00:00Z.
+  Cache K100: retired-account-redacted, anhtruong1909, catbaochau, khanhmay0304, minhtrit06, nguyenminhtran060113, takids1909, trietbackup (`artifacts/fixture-cache/`).
 
 ## Làm tiếp theo thứ tự
 

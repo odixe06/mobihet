@@ -49,8 +49,8 @@ Mỗi owner2session,20,7h gồm dư, dưới30h chủ dự án xác nhận; đâ
 | annhtnt / hybf2-s42-20261015-q1-v1 | Hybrid Gaussian7 / Hybrid7 |
 | takids1909 / hybf3-s42-20261015-q1-v1 | Hybrid Gaussian-own7 / DML-own4 |
 | takids1909 / hybf4-s42-20261015-q1-v1 | Hybrid-own6 |
-| accanniez / full1-s42-20261015-q1-v1 | H1/H2 local16 / Gaussian14, reference cần thiết |
-| accanniez / fulld-s42-20261015-q1-v1 | H1/H2 DML12 / DML-own9, gộp từ hai audited parents |
+| retired-account-redacted / full1-s42-20261015-q1-v1 | H1/H2 local16 / Gaussian14, reference cần thiết |
+| retired-account-redacted / fulld-s42-20261015-q1-v1 | H1/H2 DML12 / DML-own9, gộp từ hai audited parents |
 
 Mỗi notebook có private same-owner checkpoint dataset, full round history + frozen source package.
 All-page names/sizes và CPU **production import** SHA/state/exact last round PASS trước GPU push.

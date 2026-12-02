@@ -9,7 +9,7 @@
 17 kernel version 1, tất cả RUNNING lúc 04:48 (r20 cosine20, seed42, panel 200, `compact=true`, method `a4147a1b…`):
 - DAGSNet (`runs/sim-kaggle-fbl/batch.json`, base `a6e77a1`): N4c+N2c `dinhan25`, L4+P4 `novahihi`, Q4+L2 `heykewtiie`, P2+Q2 `annhannh331`;
   slug `mh-sim-fb-<tag>-s42-r20` (tag `n4c-37-16`, `n2c-40-16`, `l4-top`, `p4-prop`, `q4-top-q18`, `l2-top`, `p2-prop`, `q2-top-q20`).
-- BERT (`../fl_veremi_bert/runs/sim-fbl/*.pushed`, base `49b2d88`): S0B+N4cB `odixeuit`, N2cB+L4B `annhtnt`, P4B+Q4B `accanniez`,
+- BERT (`../fl_veremi_bert/runs/sim-fbl/*.pushed`, base `49b2d88`): S0B+N4cB `odixeuit`, N2cB+L4B `annhtnt`, P4B+Q4B `retired-account-redacted`,
   L2B `thuyanh316`, P2B `minhtrit06`, Q2B `minhtriethihi`; slug `flb-sim-fbl-<tag>-s42-r20` (S0B tag `s0-t3`).
 - Quota trước push `runs/sim-kaggle-fbl/quota.json` (04:41, 22 account sạch, ≈118 h). Launch log `runs/sim-kaggle-fbl/launch-20261119.log`,
   `../fl_veremi_bert/runs/sim-fbl/launch-20261119.log`.
@@ -94,8 +94,8 @@ Artifact đã pull đủ 8/8 về `artifacts/sim-kaggle-fb/`, kiểm tra tính t
 | N2 | `annhannh331/mh-sim-fb-n2-40-16-s42-r20/1` | COMPLETE | 0,9071 | −0,0066 | 1,003× | PASS |
 | N3 | `annhtnt/mh-sim-fb-n3-45-8-s42-r20/1` | COMPLETE | 0,9047 | −0,0090 | 0,999× | FAIL |
 | **N4** | `annhtnt/mh-sim-fb-n4-37-16-s42-r20/1` | COMPLETE | **0,9072** | **−0,0064** | **1,000×** (0,9996×) | **PASS (SELECTED)** |
-| Z0 | `accanniez/mh-sim-fb-z0-nosynth-s42-r20/1` | COMPLETE | 0,8800 | −0,0334 | 1,000× | REFERENCE |
-| ZK | `accanniez/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` | COMPLETE | 0,8845 | −0,0284 | 1,000× | REFERENCE |
+| Z0 | `retired-account-redacted/mh-sim-fb-z0-nosynth-s42-r20/1` | COMPLETE | 0,8800 | −0,0334 | 1,000× | REFERENCE |
+| ZK | `retired-account-redacted/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` | COMPLETE | 0,8845 | −0,0284 | 1,000× | REFERENCE |
 
 - **Kết luận:** N4 được chọn (macro TB 0,907047, macro r20 0,907154, cost 0,9996×, p10 r20 0,7862).
 - Máy reboot lúc 19:36 làm supervisor 38803 dừng; đã chạy tiếp chu trình kéo output, audit 8/8 PASS và gate chốt N4 trong phiên. Hiện không có watcher nào chạy nền.

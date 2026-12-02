@@ -198,7 +198,7 @@ Chẩn đoán KD (rerun m4b, trung bình client): `w_raw = 1/(CE_priv+CE_proxy)`
 
 ## Vòng 11 `la` — trọng số KD trên headline `gpool` (audited 17/10 ~14:00Z)
 
-Session `accanniez/mobihet-fd-s42la-20261015-r11-v1` COMPLETE (13:51Z), AUDITED 2/2 arm. Đối chứng `fd_dml_m4b_gpool` s42
+Session `retired-account-redacted/mobihet-fd-s42la-20261015-r11-v1` COMPLETE (13:51Z), AUDITED 2/2 arm. Đối chứng `fd_dml_m4b_gpool` s42
 (vòng 9, private gp 0,7174, proxy head 0,8120). Cổng gain+worst [design §Vòng 11](design.md). Group ep6; test mô tả.
 
 | arm | private gp (Δ, benign Δ) | client tệ nhất private gp (gpool 0,6137) | proxy head (Δ) | test proxy | cổng |

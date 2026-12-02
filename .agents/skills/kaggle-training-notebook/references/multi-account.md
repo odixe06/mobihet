@@ -4,6 +4,12 @@ Use the existing authenticated CLI login. Read [kaggle-credentials.md](kaggle-cr
 Keep account-specific state in the calling project's operations docs; inspect current identity/quota before acting.
 MCP JSON, header synchronization and MCP reconnect are optional and are not part of this CLI workflow.
 
+## Collection-only sessions
+
+Read the project handoff for held owners and eligible versions. Build the collector scope from accepted
+`owner/slug/version` receipts, excluding held owners. Keep an inaccessible version in the ledger without
+interpreting a query error as a terminal kernel state. Run the collection-only path and leave submissions pending.
+
 ## Inspect and budget
 
 ```bash
@@ -28,7 +34,8 @@ high-quota account is free capacity, and a run does not need its whole budget in
   caps of both sessions stay under `gpu_left`.
 - A session that reaches its cap with state saved ends COMPLETE. Set its cap from the account's quota today, then let a worker push
   `<slug>-c2` on the same owner once `gpu_left` covers the rounds left (rounds x measured round time + setup, x 1.15).
-  Same-owner resume mounts the previous output, so no intermediate dataset is needed.
+  Before dispatch, require a passing checkpoint audit and the 15-minute wait after completion in
+  [the continuation rule](../SKILL.md#shared-kernel-push-limit). Same-owner resume mounts the previous output, so no intermediate dataset is needed.
 - Cross-account chains need a private dataset for the state (8.5 GB here) and are worth it only when the same owner cannot resume soon.
 - Each extra session repeats startup; see the federated-training-speed skill, "Session startup".
 - Keep full state on the Kaggle output rather than pulling it by default, and never delete those kernel versions: pull it on demand

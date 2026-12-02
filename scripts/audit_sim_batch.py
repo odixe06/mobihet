@@ -1,7 +1,7 @@
 """Artifact audit of a pulled simulator batch (fold val only), before its locked analysis.
 
     python scripts/audit_sim_batch.py b9|b10 [round=20]   -> runs/sim-kaggle-<batch>/audit.json, exit 1 if any arm fails
-    python scripts/audit_sim_batch.py fbl-bert             -> ../fl_veremi_bert/runs/sim-fbl/audit.json (pushed rows of that batch)
+    python scripts/audit_sim_batch.py fbl-bert             -> ../experiment/bert/runs/sim-fbl/audit.json (pushed rows of that batch)
 
 Per arm: pulled.ok; executed provenance base SHA + overlay SHAs == batch.json and executed mobihet_sim.py bytes hash to the
 overlay SHA; config hp == locked hp; rounds 1..R each once, finite loss/F1, skipped_frac <= 1 %; cms_r<R> ids == sim panel
@@ -26,7 +26,7 @@ B = sys.argv[1]
 R = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 RUNS, ART = ROOT / f"runs/sim-kaggle-{B}", ROOT / f"artifacts/sim-kaggle-{B}"
 if B == "fbl-bert":                                                  # FeatureBERT FB-L sim: same panel, same checks
-    RUNS, ART = ROOT.parent / "fl_veremi_bert/runs/sim-fbl", ROOT.parent / "fl_veremi_bert/artifacts/sim-fbl"
+    RUNS, ART = ROOT.parent / "experiment/bert/runs/sim-fbl", ROOT.parent / "experiment/bert/artifacts/sim-fbl"
 cnt = np.load(ROOT / "cache/fold_counts.npy")
 panel = np.sort(pick(200, cnt=cnt))
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()

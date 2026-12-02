@@ -32,3 +32,6 @@ If MCP is explicitly configured later, verify it independently using an account-
 
 Read [multi-account.md](multi-account.md) for account-scoped CLI operation. Current project/account policy
 and local setup take precedence over dated observations in that reference.
+
+- `~/.kaggle/accounts-veremi/<username>.mcp-token`: KGAT tokens scoped to the experiment, 10k and mobihet repos
+  (27/11/2026; mobihet 30/11). `kaggle_as.py` and `kaggle_account.py` read them after `~/.kaggle/accounts/`.

@@ -6,17 +6,28 @@ tối ưu train dùng `federated-training-speed`, health dùng `wandb-training-m
 
 ## Credential và preflight
 
-- Env `nckh`; runtime pin trong `environment.yml`/knowledge. Credential ngoài repo `~/.kaggle/accounts/`, process-scoped.
+- Env `nckh`; runtime pin trong `environment.yml`/knowledge. Credential ngoài repo `~/.kaggle/accounts/` và `~/.kaggle/accounts-veremi/`,
+  process-scoped. **Roster = account còn file credential/token ở hai thư mục này** (owner 01/12: account đã gỡ API/credential khỏi máy
+  không còn truy cập). Không dùng `tkayyy` (người khác), `trtai0111` (dự án khác).
   Không đổi global login hoặc in token/email/signed URL. Introspect đúng owner khi cần.
-- Query quota/slots live trước push, cộng budget đã reserved và margin; dự án khác có thể cùng dùng account.
-- Private notebook + source/checkpoint private; giữ dữ liệu public canonical theo protocol. Notebook inlinekey không vào Git/DVC.
+- Query quota/slots live trước push, cộng budget đã reserved và margin ≈ 1 phút; dự án khác có thể cùng dùng account.
+  Push qua guard của skill `kaggle-push` (10 phút/account, 1 phút giữa mọi push, slug khác hẳn nhau, slot 2 sau khi slot 1 RUNNING).
+- Private notebook + source/checkpoint private; giữ dữ liệu public canonical theo protocol. Notebook inlinekey không vào Git.
 - Pin base SHA/overlay/HP/notebook SHA; notebook và metadata cùng khai2×T4sm75/image đãpin. Không bỏ hardware/finite guard.
 - Source script active xem [scripts](../../scripts/README.md); launcher study đã đóng trong archive không dùng cho batch mới.
 
 ```bash
-/home/odixe/Tools/miniconda3/envs/nckh/bin/python .agents/skills/kaggle-training-notebook/scripts/kaggle_account.py quota
+/home/odixe/Tools/miniconda3/envs/nckh/bin/python .agents/skills/kaggle-training-notebook/scripts/kaggle_quota.py --out /tmp/kaggle-quota-mobihet.json
 /home/odixe/Tools/miniconda3/envs/nckh/bin/python .agents/skills/kaggle-training-notebook/scripts/kaggle_as.py OWNER -- kaggle kernels status OWNER/SLUG/VERSION
 ```
+
+## Kaggle MCP (30/11/2026)
+
+Cấu hình như repo experiment/10k: `.mcp.json` (git-ignored, không chứa token) gọi
+`.claude/skills/kaggle-mcp/scripts/kaggle_mcp_headers.py`; account native = `~/.kaggle/mcp-active`, đổi rồi `/mcp`.
+Token: `~/.kaggle/accounts/` và `~/.kaggle/accounts-veremi/` (owner 30/11 cho mobihet đọc cả hai). Đọc đa account:
+`python .claude/skills/kaggle-mcp/scripts/kaggle_mcp.py OWNER TOOL '{"request": {...}}'`. Tool ghi native bị chặn trong
+`.claude/settings.json`; push vẫn qua guarded CLI (skill kaggle-push). Chi tiết: skill `kaggle-mcp`.
 
 ## Resume / collect / audit
 

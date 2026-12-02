@@ -12,7 +12,7 @@ exact executed/source/config/fingerprint, strict weights/BN/state, payload và p
 Không còn bulk collector đang chạy. Full reports: [H1/H2](../../methods/shared-baselines/builds/federated-baselines-full/results/latest-rounds.md),
 [Hybrid](../../methods/gaussian-proxy-hybrid/builds/hybrid-full/results/latest-rounds.md).
 
-H1 `accanniez/mobihet-full1-s42-20261015-q1-v1` mất toàn output sau16299,7s:
+H1 `retired-account-redacted/mobihet-full1-s42-20261015-q1-v1` mất toàn output sau16299,7s:
 owner Console xác nhận host maintenance/Docker daemon; API0artifact, executedv1 HTTP404.
 W&B local25/Gaussian22 không có weights, không dùng làm checkpoint. Recovery từ audited14/10r16/r14.
 Giữ kernel lỗi. [Proof](full1-unavailable-2026-10-15-afternoon.json).
@@ -35,7 +35,7 @@ V9 M512 correction chủ yếu chung giữa anchors; không nối nguyên trạn
 ## Six q2 full đã PUSHED
 
 [Plan](continuation-plan-2026-10-15-q2.json):6×4h;62,1h cũ+27,6h mới có15%=89,7/90h.
-Không query quota annhtnt/takids1909/accanniez theo owner. Source/lịchLR50 từr1 giữ nguyên;
+Không query quota annhtnt/takids1909/retired-account-redacted theo owner. Source/lịchLR50 từr1 giữ nguyên;
 20clients,100%train80%,seed42,target50 và đủ controls. Official test chỉ báo cáo,
 không dùng chọn HP/round/continuation. Pilot nội bộ trước đó hỗ trợ DML/Hybrid.
 
@@ -43,8 +43,8 @@ không dùng chọn HP/round/continuation. Pilot nội bộ trước đó hỗ t
 |---|---|---|---|
 | annhtnt / hybf1-s42-20261015-q2-v1 | local8/DML8 |08:04| có, r9 |
 | annhtnt / hybf2-s42-20261015-q2-v1 | Gaussian15/Hybrid15 |08:22| có, r16 |
-| accanniez / full1-s42-20261015-q2-v1 | local16/Gaussian14 |08:04| có, r17/r15 |
-| accanniez / fulld-s42-20261015-q2-v1 | DML20/own18 |08:27| có, r21/r19 |
+| retired-account-redacted / full1-s42-20261015-q2-v1 | local16/Gaussian14 |08:04| có, r17/r15 |
+| retired-account-redacted / fulld-s42-20261015-q2-v1 | DML20/own18 |08:27| có, r21/r19 |
 | takids1909 / hybf3-s42-20261015-q2-v1 | Gaussian-own15/DML-own8 |08:35| chưa, chỉ thấy history parent15/8 |
 | takids1909 / hybf4-s42-20261015-q2-v1 | Hybrid-own14 |08:41| có, r15 |
 

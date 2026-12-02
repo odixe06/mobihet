@@ -27,6 +27,8 @@ def main():
     user, args = sys.argv[1], sys.argv[3:]
     acc = Path.home() / ".kaggle" / "accounts"
     snap, tokf = acc / f"{user}.credentials.json", acc / f"{user}.mcp-token"
+    if not tokf.is_file():                 # scoped KGAT tokens (experiment, 10k, mobihet repos)
+        tokf = Path.home() / ".kaggle" / "accounts-veremi" / f"{user}.mcp-token"
     env = dict(os.environ)
     if snap.is_file():
         from kagglesdk.kaggle_client import KaggleClient
@@ -52,6 +54,13 @@ def main():
         env["KAGGLE_API_TOKEN"] = str(tokf)
     else:
         sys.exit(f"no saved credential for {user} under {acc}")
+    if args[0] == "kaggle" and args[1:3] == ["kernels", "push"]:
+        args[0] = str(Path.home() / ".local/bin/kaggle")
+        env["KAGGLE_PUSH_EXPECTED_ACCOUNT"] = user
+        os.execve(args[0], args, env)
+    if len(args) >= 4 and Path(args[1]).name == "kaggle_cli_bounded.py" and args[2:4] == ["kernels", "push"]:
+        env["KAGGLE_PUSH_EXPECTED_ACCOUNT"] = user
+        os.execvpe(args[0], args, env)
     sys.exit(subprocess.run(args, env=env).returncode)
 
 

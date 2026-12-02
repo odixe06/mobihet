@@ -391,7 +391,7 @@
       "role": "reference",
       "seed": 42,
       "method": "mobihet_budget",
-      "account": "accanniez",
+      "account": "retired-account-redacted",
       "slug": "mh-sim-fb-z0-nosynth-s42-r20",
       "version": 1,
       "hp": [
@@ -455,7 +455,7 @@
       "role": "reference",
       "seed": 42,
       "method": "mobihet_budget",
-      "account": "accanniez",
+      "account": "retired-account-redacted",
       "slug": "mh-sim-fb-zk-nosynth-qreal-s42-r20",
       "version": 1,
       "hp": [
@@ -550,12 +550,12 @@
       "recovery": "bounded before auth"
     },
     "Z0": {
-      "ref": "accanniez/mh-sim-fb-z0-nosynth-s42-r20/1",
+      "ref": "retired-account-redacted/mh-sim-fb-z0-nosynth-s42-r20/1",
       "notebook_sha256": "09a460a66f8af4e1232955d65d358a29fef200c5836a1492b5a76ccc1d6ab50a",
       "at": "2026-11-17T14:12:28+0700"
     },
     "ZK": {
-      "ref": "accanniez/mh-sim-fb-zk-nosynth-qreal-s42-r20/1",
+      "ref": "retired-account-redacted/mh-sim-fb-zk-nosynth-qreal-s42-r20/1",
       "notebook_sha256": "13b61e6398cfdacb77a2eeb4d76bda5bf4c7a35d304f8bf3b400981cacf46fed",
       "at": "2026-11-17T14:13:04+0700"
     }
@@ -618,7 +618,7 @@
       },
       {
         "arm": "Z0",
-        "ref": "accanniez/mh-sim-fb-z0-nosynth-s42-r20/1",
+        "ref": "retired-account-redacted/mh-sim-fb-z0-nosynth-s42-r20/1",
         "status": "RUNNING",
         "terminal": false,
         "query_returncode": 0,
@@ -626,7 +626,7 @@
       },
       {
         "arm": "ZK",
-        "ref": "accanniez/mh-sim-fb-zk-nosynth-qreal-s42-r20/1",
+        "ref": "retired-account-redacted/mh-sim-fb-zk-nosynth-qreal-s42-r20/1",
         "status": "RUNNING",
         "terminal": false,
         "query_returncode": 0,

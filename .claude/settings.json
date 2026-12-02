@@ -12,6 +12,12 @@
       }
     ]
   },
+  "permissions": {
+    "deny": [
+      "mcp__kaggle__save_notebook",
+      "mcp__kaggle__create_notebook_session"
+    ]
+  },
   "worktree": {
     "bgIsolation": "none"
   }

@@ -39,7 +39,6 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import fcntl
 import json
 import math
 import os
@@ -48,8 +47,17 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    import fcntl
+except ImportError:  # Windows host
+    fcntl = None
+    import msvcrt
+
 ACCOUNTS = Path.home() / ".kaggle" / "accounts"
 LIVE = Path.home() / ".kaggle" / "credentials.json"
+# 27/11/2026: KGAT tokens of this project live in ~/.kaggle/accounts-veremi (read by the experiment, 10k and mobihet repos;
+# mobihet added 30/11/2026).
+SCOPED = Path.home() / ".kaggle" / "accounts-veremi"
 KAGGLE_SESSION_HOURS = 12.0     # service cap per GPU session, 2026-09-08
 _lock_depth = 0
 
@@ -75,7 +83,13 @@ def switch_lock():
     handle = os.open(ACCOUNTS / ".switch.lock", os.O_CREAT | os.O_RDWR, 0o600)
     try:
         try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if fcntl is not None:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            else:
+                if os.path.getsize(ACCOUNTS / ".switch.lock") == 0:
+                    os.write(handle, b"0")
+                os.lseek(handle, 0, os.SEEK_SET)
+                msvcrt.locking(handle, msvcrt.LK_NBLCK, 1)
         except OSError:
             raise SystemExit("another account operation is in progress; not switching")
         _lock_depth = 1
@@ -83,7 +97,11 @@ def switch_lock():
             yield
         finally:
             _lock_depth = 0
-            fcntl.flock(handle, fcntl.LOCK_UN)
+            if fcntl is not None:
+                fcntl.flock(handle, fcntl.LOCK_UN)
+            else:
+                os.lseek(handle, 0, os.SEEK_SET)
+                msvcrt.locking(handle, msvcrt.LK_UNLCK, 1)
     finally:
         os.close(handle)
 # scripts/ -> kaggle-training-notebook/ -> skills/ -> .agents/ -> project root
@@ -95,7 +113,8 @@ def creds_path(user: str) -> Path:
 
 
 def token_path(user: str) -> Path:
-    return ACCOUNTS / f"{user}.mcp-token"
+    scoped = SCOPED / f"{user}.mcp-token"
+    return scoped if scoped.is_file() else ACCOUNTS / f"{user}.mcp-token"
 
 
 def active_user() -> str | None:
@@ -106,11 +125,10 @@ def active_user() -> str | None:
 
 
 def known_users() -> list[str]:
-    if not ACCOUNTS.is_dir():
-        return []
     return sorted({p.name.removesuffix(suffix)
+                   for d in (ACCOUNTS, SCOPED) if d.is_dir()
                    for suffix in (".credentials.json", ".mcp-token")
-                   for p in ACCOUNTS.glob(f"*{suffix}") if p.is_file()})
+                   for p in d.glob(f"*{suffix}") if p.is_file()})
 
 
 def cmd_list(args: argparse.Namespace) -> int:

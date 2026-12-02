@@ -25,7 +25,7 @@ def main():
     for name, h in parent["overlay_sha256"].items(): assert sha(ROOT / name) == h, name
     overlay = parent["overlay_sha256"] | {"scripts/run_p21_recovery.py": sha(ROOT / "scripts/run_p21_recovery.py")}
     slug = "mh-p21-hybrid-s43-recovery1"
-    account = "accanniez"
+    account = "retired-account-redacted"
     args = shlex.join(["scripts/run_p21_recovery.py", "--method", "mobihet_study", "--out", f"/kaggle/working/{slug}",
         "--width", "1", "--rounds", "50", "--until", "20", "--compile", "--wandb", "mobihet-v4",
         "--max-hours", "BUDGET", "--cache", "", "--set", *parent["hp"]])

@@ -96,11 +96,11 @@ ownerthread như trên, deliveryqueue(auto), viewer none.
 State `/home/odixe/.codex/long-jobs/jobs/kaggle-p21-numerics-t4-inventoryfix-20261101/state.json`;
 log `/home/odixe/project/mobihet/runs/p-study/numerics-t4/worker-inventoryfix.log`.
 Lệnh xem: `tail -n 200 -F -- /home/odixe/project/mobihet/runs/p-study/numerics-t4/worker-inventoryfix.log`.
-Privateprobe `accanniez/mh-p21-numerics-t4-20261101/1`, frozen `runs/p-study/numerics-t4/batch.json`;
+Privateprobe `retired-account-redacted/mh-p21-numerics-t4-20261101/1`, frozen `runs/p-study/numerics-t4/batch.json`;
 source P không đổi, thêm capture số học round1, không own-test eval/private rows/weights output hoặc W&Bkey.
 Worker refreshquota (planning5h+15%), kiểm owninventory/access → pushonce → poll1200s → pull cảERROR → source/rank audit.
 Compute timeout7200s sau decode; planning5h không phải đo duration. Chỉ receipt `push.json` mới xác nhận đã push.
-Receipt đã kiểm: exact `accanniez/mh-p21-numerics-t4-20261101/1` đãpush, notebookSHA khớp frozenbatch.
+Receipt đã kiểm: exact `retired-account-redacted/mh-p21-numerics-t4-20261101/1` đãpush, notebookSHA khớp frozenbatch.
 Job trước `kaggle-p21-numerics-t4-20261101` FAILED trước intent/push: CLI missingprivate slug trả permissiondenied,
 không trả404. Đã sửa bằng ownlisting đủpage; testpagination/failclosedPASS, không nới source/quota/accessgate.
 Giữ log cũ `runs/p-study/numerics-t4/worker.log`; callback cũ không relaunch. Một probe, không hai kernel.

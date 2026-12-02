@@ -43,7 +43,7 @@ def main():
     assert ka.active_user() == "dinhan25"
     groups = {}
     for row in batch:
-        assert row["account"] != "accanniez"
+        assert row["account"] != "retired-account-redacted"
         groups.setdefault(row["account"], []).append(row)
         folder = ROOT / "notebooks" / row["slug"]
         assert sha(folder / (row["slug"] + ".ipynb")) == row["notebook_sha256"]

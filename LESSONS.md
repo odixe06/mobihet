@@ -87,6 +87,9 @@ không nạp lịch sử đó đầu phiên. Quyết định hiện hành ở [p
 - Lợi KM nằm ở **tương quan riêng từng cụm** (tâm cụm + covariance chung ≈ +.000); phổ covariance cụm phẳng → low-rank không giảm byte.
 - Sim 200 xe dự báo đúng chiều full-scale (+.0057 sim → +.0075/+.0069 pilot, +.0085/+.0086 r50). Sim b9/b10 (nhiễu seed ±.0006):
   K32, pop, part, EM, whitening, temp, benign share, gap-fill, Q synthetic đều ≤ 0 → **KM16 là trần cục bộ**; thêm dòng cho thống kê (pop) không giúp.
+- GEN 01/12 (MobiHet, R50): giảm **đa dạng** dòng synthetic (pool chung P64/P256; xe tái dùng dòng riêng DR2…DR10) hại DAGSNet
+  đơn điệu (DR −.0019 → −.0090, pool −.014/−.024) trong khi TabM/SAE/MLP ≤ −.0014 và sim model nhỏ báo PASS ⇒ **sim model nhỏ không
+  dùng được làm cổng cho knob đa dạng synthetic; DAGSNet phải full-scale.** Sinh chính xác rẻ hơn (L tam giác, DT) = D trong .0001.
 
 ## Synthetic và teacher
 
@@ -400,3 +403,30 @@ Các thất bại/runtime đã biết và nguồn kết quả: [research index](
   Không chọn knob theo từng model nếu phương pháp phải chung cho mọi kiến trúc.
 - Trục LA đã cạn ở r50: A3 vs L4 DAGSNet/BERT/mixed1 chỉ +.0002…+.0003 (nhiễu seed ±.0006), mixed2/3 +.0042/+.0017.
   τ-scale, prior lúc suy luận và LA trên synthetic/Q thuộc họ prior/ngưỡng (PH b11, Y50, B17) đã đóng. Đừng mở lại bằng tên mới.
+
+## Bộ sinh synthetic (30/11)
+
+- `_km_synth` không phụ thuộc xe nhưng chạy ở **mỗi step grouped cho cả `Gfix` xe** (padding, xe đã hết step) ở liều rộng nhất round
+  (64), rồi `compact` mới cắt. Panel 200: 5,61 M dòng sinh/round, chỉ 0,52 M được train; panel 20 xe: 11,0 M vs 0,12 M.
+  Chi phí ≈ 13.013 FLOP/dòng, cố định theo backbone ⇒ chiếm 26–32 % tổng MobiHet ở TabM/SAE/MLP, ≈ 0,1 % ở DAGSNet.
+  Sinh đúng mask `keep` (D) hoặc pool chung một lần đưa model nhỏ về 0,92–0,99× FedAvg ([GEN](docs/research/screening-gen.md)).
+- Đếm FLOP để tách phần sinh: hiệu r2 giữa hai arm chỉ khác số dòng sinh chia hiệu số dòng (log `gen_rows`) cho chi phí/dòng sạch.
+- Pool synthetic hữu hạn (chung mọi xe, rút một lần) mất đa dạng thật: sim MLP r50 hại đơn điệu theo cỡ pool (256 dòng −.012,
+  16.384 dòng −.0025); SAE nhiễu không phân biệt. Sinh theo nhu cầu (D, cùng phân phối) trùng C0 trong nhiễu. Nhãn synthetic lệch
+  về lớp khó (H1) hoặc lớp xe vắng (H2) hại SAE (−.0023/−.0036), khớp họ gap-fill/bỏ synthetic theo lớp đã đóng.
+- 01/12 full-scale: pool hại DAGSNet nặng hơn nhiều so với sim model nhỏ (P64 −.024, P256 −.014; MLP sim chỉ −.007/−.003).
+  Sim TabM/SAE/MLP đúng chiều nhưng đánh giá thấp mức hại trên backbone mạnh: arm làm giảm đa dạng synthetic phải thử DAGSNet trước khi tin.
+- FLOP phần sinh = số dòng sinh × chi phí/dòng (91 % là `L @ ε` 77×77). Đổi thời điểm sinh (mỗi step, mỗi round, một lần cho mọi round)
+  không đổi FLOP khi mỗi dòng train vẫn là dòng mới; chỉ dùng lại dòng (pool) hoặc rẻ hơn mỗi dòng (đổi phân phối) mới giảm. D đã là sàn.
+- Ranh hạng SAE nằm trong nhiễu seed: C0 chạy lại s42 .720833 xếp 7 (dưới FedProx .00001) trong khi TB 3 seed MobiHet xếp 6.
+  Arm SAE s42 sát ranh phải xét TB s42/s43, không đọc một seed.
+- Loss synthetic r1 (CE nhãn cứng, chưa có Q) và từ r2 (KL tới Q) khác thang: tỉ lệ r2/r1 ≈ 0,2 trên panel 20 xe. Ngưỡng/tín hiệu
+  dựa trên loss synthetic chỉ so trong cùng chế độ loss (từ r2).
+- 01/12 sim: xe gặp lại dòng synthetic của chính nó 2–3 round không làm loss KL tới Q giảm (tỉ lệ 0,93–1,22, cuối run ≈ 1): không có tín
+  hiệu "thuộc dòng" để làm ngưỡng sinh mới. Covariance cụm hạng thấp hại đơn điệu theo rank (LR32 −.001, LR8 −.0024, diag −.007 MLP).
+
+- 02/12 (ablation NC): `index_add` trên CUDA cộng theo thứ tự atomics. Với bảng generator đã lượng tử (fp16/6-bit của DT) các tổng là
+  chính xác nên run GPU lặp lại; bỏ codec (bảng fp32) thì không lặp lại (~1e-6/dòng, resume ≠ chạy liền). Trước khi bỏ lượng tử
+  một bảng, kiểm run GPU hai lần; dùng tổng tất định (đặt khối vào tensor dày rồi `sum`) thay `index_add` nếu cần bit-exact.
+- 02/12: harness FLOP (`scripts/compute/total_compute.py`) bọc `methods.<m>.Method.__init__`; `Method` là hàm factory ⇒ trace rỗng
+  (2 op, không backward) mà vẫn `status: done`. `Method` phải là class; kiểm `report_detail.trace` đọc được trace trước khi tin số.

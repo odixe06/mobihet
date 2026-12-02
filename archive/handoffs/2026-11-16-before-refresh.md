@@ -202,7 +202,7 @@ T4F43 `annhannh331/mh-k-b21-t4f43-r50-s4` (cap 11 h); T143/T4FP x-session còn c
 ## Owner 15/11 — cho phép nối chéo account
 
 - Owner cho phép chuyển run thiếu quota sang account khác, giữ checkpoint/source/HP/RNG và tổng round.
-- Quota sống: novahihi17.42h, thuyanh31616.06h, accanniez15.35h, minhtriethihi14.61h. Controller `flb-cross-resume-20261115` chuyển tuần tự APFed41→novahihi, NILM41→thuyanh316, APFed43→accanniez, NILM43→minhtriethihi qua `scripts/transfer_global.py`; kiểm inventory/slot/quota trước push. Chưa gọi launched trước pushed receipt.
+- Quota sống: novahihi17.42h, thuyanh31616.06h, retired-account-redacted15.35h, minhtriethihi14.61h. Controller `flb-cross-resume-20261115` chuyển tuần tự APFed41→novahihi, NILM41→thuyanh316, APFed43→retired-account-redacted, NILM43→minhtriethihi qua `scripts/transfer_global.py`; kiểm inventory/slot/quota trước push. Chưa gọi launched trước pushed receipt.
 - Log `/home/odixe/project/fl_veremi_bert/runs/cross-resume-20261115.log`; state `/home/odixe/.codex/long-jobs/jobs/flb-cross-resume-20261115/state.json`; delivery queue. Watcher baseline hiện hữu sẽ nhận head mới sau receipt. Completion cần audit parent/artifact, xử lý stage lỗi, không restart từ r1.
 
 ## T3 BERT seed41 pull/audit 15/11 13:40 VN
@@ -229,7 +229,7 @@ T4F43 `annhannh331/mh-k-b21-t4f43-r50-s4` (cap 11 h); T143/T4FP x-session còn c
 
 ## Nối chéo hoàn tất staging/push 15/11 14:55 VN
 
-- Controller cross-resume succeeded exit0; đủ4 ready dataset + parent round + resume_dataset + intent/pushed/version1 verified. APFed41 r42→novahihi/flb-apfed-s41-p3 RUNNING; NILM41 r28→thuyanh316/flb-nilm-s41-p2 RUNNING; APFed43 r42→accanniez/flb-apfed-s43-p3 RUNNING; NILM43 r28→minhtriethihi/flb-nilm-s43-p2 QUEUED (query14:54:53–54). Chưa audit r50.
+- Controller cross-resume succeeded exit0; đủ4 ready dataset + parent round + resume_dataset + intent/pushed/version1 verified. APFed41 r42→novahihi/flb-apfed-s41-p3 RUNNING; NILM41 r28→thuyanh316/flb-nilm-s41-p2 RUNNING; APFed43 r42→retired-account-redacted/flb-apfed-s43-p3 RUNNING; NILM43 r28→minhtriethihi/flb-nilm-s43-p2 QUEUED (query14:54:53–54). Chưa audit r50.
 - Baseline watcher PID200710 sống, đã nhận head mới seed41; seed43 mới push sẽ nhận qua sessions/intent ở lượt kế. Không watcher trùng.
 - pFedES41 vẫn r27 WAITquota0.4h. Khởi transfer bổ sung `flb-pfedes41-cross-20261115` tới emtrangtri, live quota/slot gate trước push; log `/home/odixe/project/fl_veremi_bert/runs/pfedes41-cross-20261115.log`; state `/home/odixe/.codex/long-jobs/jobs/flb-pfedes41-cross-20261115/state.json`, delivery queue. Không claim launched trước receipt. LwFedNIDS41 đang nối p3 từr47; LwFedNIDS43/pFedES43 head trước còn running theo collector.
 

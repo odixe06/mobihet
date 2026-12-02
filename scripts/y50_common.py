@@ -27,7 +27,7 @@ SCREEN = 20
 # on short quotas; a run that hits its cap continues on the same owner after the 07/11 reset. outlookcheck: Y0 11 h + Y6 8 h < 19.79 h.
 WAVES = {1: [("Y0", "oracle", 42, "outlookcheck", 50, 11.0), ("Y1", "prior", 42, "heykewtiie", SCREEN, 5.3), ("Y2", "prior", 43, "keocaosu", SCREEN, 5.3)],
          2: [("Y3", "noq", 42, "novahihi", 50, 5.6), ("Y4", "noq", 43, "nguyetquedo", 50, 5.4),
-             ("Y5", "nofloor", 42, "accanniez", 50, 4.6), ("Y6", "nofloor", 43, "outlookcheck", 50, 8.0)]}
+             ("Y5", "nofloor", 42, "retired-account-redacted", 50, 4.6), ("Y6", "nofloor", 43, "outlookcheck", 50, 8.0)]}
 CONTROL = {42: ROOT / "artifacts/f50/mh-f2-core-s42-r50/mh-f2-core-s42-r50", 43: ROOT / "artifacts/f50/mh-f3-core-s43-r50/mh-f3-core-s43-r50"}
 NOISE = {"f1_macro": .0005, "accuracy": .0005, "other15": .0005, "benign": .0005, "p10": .006, "low256": .003, "timeDelay": .0035}
 PRIOR_REJECT = {"timeDelay": -.02, "absent": -.01}

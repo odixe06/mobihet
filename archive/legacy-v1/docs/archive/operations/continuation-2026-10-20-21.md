@@ -34,12 +34,12 @@ cache fixture bằng kernel CPU, chấm nhiều round/notebook. Đã push:
   `…-e01-02-s42zk-…` (chuẩn bị dữ liệu trong session; collect: `collect_eval.py <rid>`).
 - 6 kernel cache CPU `<owner>/mobihet-fd-fixture-k{K}-20261015-r25`: minhtriethihi/annhtnt/odixe0502 K20, annhannh331/thuyanh316 K50,
   khanhmay0304 K100; xong thì `gen_fixture.py --owner <o> --clients <K> --check` ghi marker để generator gắn `kernel_sources`.
-- Source r25 đang upload cho nguyenminhtran060113, accanniez, takids1909, anhtruong1909 (K100), catbaochau, trietbackup (K100),
+- Source r25 đang upload cho nguyenminhtran060113, retired-account-redacted, takids1909, anhtruong1909 (K100), catbaochau, trietbackup (K100),
   dinhan25 (K50), minhtran0601 (K20) ⇒ rồi push cache cho các account đó.
 
 **20/10 ~21Z:** cache xong và S1 đã push: zc02 (annhtnt, nối r4), ze-v2 (thuyanh316, từ r1), zk02 (nguyenminhtran060113, nối r2),
 zg02 (annhannh331, nối r2) — đều 11,5h, không cap, gắn cache; zc02 lên W&B ~1–2 phút sau khi chạy (cache hoạt động). Chờ cache minhtriethihi (za02),
-accanniez (zi-v2). Chấm za r1–4 audited: 772–805 s/round (20c). Mỗi session nối tiếp có run W&B riêng (config có khối `parent`).
+retired-account-redacted (zi-v2). Chấm za r1–4 audited: 772–805 s/round (20c). Mỗi session nối tiếp có run W&B riêng (config có khối `parent`).
 Push S1 còn lại: `launch_s1.sh <owner> <K> cont <parent rid> <session>` / `... fresh <session>` (scratchpad; lệnh tương đương:
 `gen_fixture.py --check`, `gen_continue.py`, `upload_stage.py`, `kaggle kernels push -p private_push/<rid>`).
 
@@ -48,7 +48,7 @@ zg02 r12 (792 s), za02, zk02 r8 (1.207 s), zi-v2 r3 (1.439 s). Dự báo S1 (11,
 zk02 ~r35 (S2 ~15 round, takids1909), zi-v2 ~r27 (S2 ~23 round, anhtruong1909). S1 kết thúc ~07:30–09Z 21/10 ⇒ collect, gen_continue S2,
 chấm các round S1 trên account chấm (gắn cache). Chấm zc r1–4 audited (792–820 s/round; chuẩn bị trong session 7.392 s — luôn gắn cache).
 
-Phân bổ: S1 train za→minhtriethihi, zc→annhtnt, zg→annhannh331, ze(v2, từ r1)→thuyanh316, zk→nguyenminhtran060113, zi(v2)→accanniez;
+Phân bổ: S1 train za→minhtriethihi, zc→annhtnt, zg→annhannh331, ze(v2, từ r1)→thuyanh316, zk→nguyenminhtran060113, zi(v2)→retired-account-redacted;
 S2 100c: zk→takids1909, zi→anhtruong1909; S2 ngắn 20c/50c trên chính account S1; chấm: odixe0502, khanhmay0304, catbaochau, trietbackup,
 dinhan25, minhtran0601 + phần dư account train. S1 push ngay khi cache của account đó COMPLETE.
 
@@ -64,7 +64,7 @@ mất round dở dang, output nhiều GB khi cancel chưa được chứng minh 
 - Push chấm: [launch_eval.sh](../../../methods/full-drift/builds/fd-probe/scripts/launch_eval.sh) `<train rid> <a-b> <owner>` (= `gen_eval.py` + `upload_stage.py` nguồn r26 và checkpoint + push + `PUSHED`).
 
 **21/10 ~03:20Z — xác nhận bộ chấm nhanh (r26), backup.** za/zc r1–4, zg r1–2 `-f1` collect + audit + `compare_eval.py` PASS: khớp 99,96–99,97 %,
-round sau 301–357 s (20c) / 843 s (50c) / 1.449 s (100c, zk 03:45Z), ~2,2–2,8× bản cũ ([bảng + lịch chấm](../../operations/final-pipeline.md)). Các round này dùng kết quả `-f1` (cả chiến dịch một evaluator). Cache K100 catbaochau 03:38Z, takids1909 03:44Z COMPLETE ⇒ **đủ 14 cache** (K20 minhtriethihi/annhtnt/odixe0502/minhtran0601; K50 annhannh331/thuyanh316/dinhan25; K100 khanhmay0304/nguyenminhtran060113/accanniez/takids1909/anhtruong1909/catbaochau/trietbackup).
+round sau 301–357 s (20c) / 843 s (50c) / 1.449 s (100c, zk 03:45Z), ~2,2–2,8× bản cũ ([bảng + lịch chấm](../../operations/final-pipeline.md)). Các round này dùng kết quả `-f1` (cả chiến dịch một evaluator). Cache K100 catbaochau 03:38Z, takids1909 03:44Z COMPLETE ⇒ **đủ 14 cache** (K20 minhtriethihi/annhtnt/odixe0502/minhtran0601; K50 annhannh331/thuyanh316/dinhan25; K100 khanhmay0304/nguyenminhtran060113/retired-account-redacted/takids1909/anhtruong1909/catbaochau/trietbackup).
 Chấm đại trà dùng **tag r27** (chỉ nới gate 0,1 → 0,25; `gen_eval.EVAL_TAG`); `launch_eval.sh` tự upload nguồn r27 cho account mới.
 Git `b269ab0`/`1c505e6` + DVC fd-probe (kaggle/input/fixture-cache) + bundle xong lúc 02:51Z ([backup](../../operations/backup.md)).
 Cache K100 khanhmay0304 COMPLETE (26.426 s CPU), marker ghi; còn takids1909, catbaochau K100.

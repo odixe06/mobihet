@@ -22,7 +22,7 @@
 | annhtnt/mobihet-hybf1-s42-20261015-q2-v1 | COMPLETE, AUDITED r9/r9 (1 round mới/4h) | — |
 | annhtnt/mobihet-hybf2-…-q2-v1, takids1909/mobihet-hybf4-…-q2-v1 | RUNNING, heartbeat mới | collect khi terminal |
 | takids1909/mobihet-hybf3-…-q2-v1 | owner dừng (trùng) | không collect |
-| accanniez/mobihet-full1-…-q2-v1, fulld-…-q2-v1 | RUNNING, heartbeat mới | collect khi terminal |
+| retired-account-redacted/mobihet-full1-…-q2-v1, fulld-…-q2-v1 | RUNNING, heartbeat mới | collect khi terminal |
 | minhtriethihi/mobihet-cr-u-s42-20261015-v2 | terminal, AUDITED (7/8 r20, dml r16) | seed42 FAIL |
 | minhtriethihi/mobihet-cr-u-s43-20261015-v1 | ERROR emptybytes r3, AUDITED; cost r3 PASS | đã recovery |
 | minhtriethihi/mobihet-cr-u-s43-20261015-v2 | PUSHED10:49Z (2,25h), CPU mount r3 PASS, r4 heartbeat | collect khi terminal |
@@ -161,7 +161,7 @@ Sau collect q3: regenerate report full/Hybrid (`report_full_validation.py`, repo
 **Quota live ~04:00Z (mọi account reset 17/10 00:00Z, phần dư mất):** nguyenminhtran060113 16,6h (−9h vòng 3 ⇒ ~7,6h),
 annhannh331 19,0h (f còn chạy tới ~12:50Z), anhtruong1909 12,3h (10,3h giữ cho d/e), thuyanh316 8,4h (rảnh),
 odixe0502 4,0h, odixeuit 2,4h, khanhmay0304 2,5h, minhtriethihi 2,3h, minhtrit06 2,1h, trietbackup 2,1h,
-catbaochau 1,1h, dinhan25 0,9h, minhtran0601 0,7h. Không query annhtnt/takids1909/accanniez.
+catbaochau 1,1h, dinhan25 0,9h, minhtran0601 0,7h. Không query annhtnt/takids1909/retired-account-redacted.
 Đọc quota từng account bằng `kaggle_account.account_quota(user)` (lệnh `quota` của helper quét cả 3 account cấm).
 
 Việc kế (theo thứ tự, owner duyệt từng launch):

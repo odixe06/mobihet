@@ -28,8 +28,8 @@ Trước đó: [bàn giao 15–16/10](continuation-2026-10-15-evening.md) (q4, v
 
 | kernel | GPU0 | GPU1 | push | xong (ước) |
 |---|---|---|---|---|
-| accanniez/mobihet-fd-s42n-20261015-r8-v1 (5,0h) | fd_dml_m4b_kdcap | fd_dml_m4b_kdcap_frz | 21:02Z | AUDITED ~04:40Z |
-| accanniez/mobihet-fd-s42o-20261015-r8-v1 (5,0h) | fd_dml_m4b_kdcap_wu | fd_dml_m4b_dyn | 21:02Z | AUDITED ~04:40Z |
+| retired-account-redacted/mobihet-fd-s42n-20261015-r8-v1 (5,0h) | fd_dml_m4b_kdcap | fd_dml_m4b_kdcap_frz | 21:02Z | AUDITED ~04:40Z |
+| retired-account-redacted/mobihet-fd-s42o-20261015-r8-v1 (5,0h) | fd_dml_m4b_kdcap_wu | fd_dml_m4b_dyn | 21:02Z | AUDITED ~04:40Z |
 | annhtnt/mobihet-fd-s42p-20261015-r8-v1 (4,6h) | fd_dml_m4b_own | fd_gaussian_m4b_own | 21:02Z | AUDITED ~04:40Z |
 | annhtnt/mobihet-fd-s42q-20261015-r8-v1 (8,5h) | fd_dml_swappos_cons | fd_dml_swappos_cons0 | 21:02Z | AUDITED ~04:40Z |
 | takids1909/mobihet-fd-s43r-20261015-r8-v1 (5,4h) | fd_gaussian s43 | fd_gaussian_swappos s43 | 21:02Z | **AUDITED 00:05Z, PASS** |
@@ -83,7 +83,7 @@ RUNNING + W&B có bước train (q5 resume `h_dml_s42-c0f238e2` r42). 32 run Ful
 
 Owner 17/10 ~05:10Z: headline client = **DML-m4b + `gpool`**; trước khi chạy đủ 50 round thử cải tiến kỹ thuật tốt nhất
 (ghép/bổ sung); phương pháp FAIL chỉ chạy lại khi có chỉnh sửa. ~05:30Z: query quota mọi account (kể cả
-annhtnt/takids1909/accanniez) — tuần mới 30h mỗi account, reset 24/10 00:00Z. **~10:10Z: mục tiêu = cải thiện phương pháp
+annhtnt/takids1909/retired-account-redacted) — tuần mới 30h mỗi account, reset 24/10 00:00Z. **~10:10Z: mục tiêu = cải thiện phương pháp
 huấn luyện để metrics tốt hơn; mọi kịch bản một lần gộp đồng bộ sau mỗi epoch local (như FL_NIDS_10client).**
 
 `w` và q5 AUDITED ~08:20Z: horizon m4b s43 PASS (private gp +0,025, proxy +0,063); `h_dml` đủ r50 (test proxy 0,7994,
@@ -93,7 +93,7 @@ private gp 0,7363, phẳng từ r41). [FullDrift](../../methods/full-drift/resul
 
 | kernel | GPU0 | GPU1 | push | RUNNING | xong (ước) |
 |---|---|---|---|---|---|
-| accanniez/mobihet-fd-s42la-20261015-r11-v1 (5,4h) | fd_dml_m4b_gpool_kd2 | fd_dml_m4b_gpool_kdpx | 08:23Z | ~09:50Z | ~14:10Z |
+| retired-account-redacted/mobihet-fd-s42la-20261015-r11-v1 (5,4h) | fd_dml_m4b_gpool_kd2 | fd_dml_m4b_gpool_kdpx | 08:23Z | ~09:50Z | ~14:10Z |
 | takids1909/mobihet-fd-s42lc-20261015-r11-v1 (11h) | fd_dml_m4b_gpool:15 | fd_dml_m4b_gpool_gw2 | 08:23Z | ~09:57Z | ~20:10Z |
 
 QUEUED ~1,5h sau push (không lỗi, không phải hết GPU); W&B có bước train ~10:05Z. Test local (`test_fd_local.py --part r11`):
@@ -123,7 +123,7 @@ IPC pickle thường). Notebook dạng pool: `gen_fd.py` plan `{'workers': W, 'a
 
 | kernel | arm | push | ghi chú |
 |---|---|---|---|
-| accanniez/mobihet-fd-bench-t4-20261017-v1 | benchmark v0/v1 × 1–3 tiến trình/GPU (không train thật) | 13:17Z | QUEUED lâu; kết quả `bench.json` chọn W |
+| retired-account-redacted/mobihet-fd-bench-t4-20261017-v1 | benchmark v0/v1 × 1–3 tiến trình/GPU (không train thật) | 13:17Z | QUEUED lâu; kết quả `bench.json` chọn W |
 | odixe0502/mobihet-fd-s42qa-20261015-r12-v1 (4h) | `fd_dml_m4b_gpool_q4`, `--workers 2` | 14:25Z | dataset r12 48 file VERIFIED; cổng design §Vòng 12 |
 | takids1909/mobihet-fd-s42lc-20261015-r11-v1 | gpool:15 ‖ gw2 | 08:23Z | xong ~20:10Z |
 
@@ -133,7 +133,7 @@ conda run -n nckh python scripts/run_local_guarded.py python $B/collect_fd.py --
 conda run -n nckh python scripts/run_local_guarded.py python $B/collect_fd.py --only 'fd-s42lc-20261015-r11-v1' --jobs 16
 conda run -n nckh python scripts/run_local_guarded.py python $B/report_fd.py
 H=.agents/skills/kaggle-training-notebook/scripts   # benchmark: kéo bench.json + log
-conda run -n nckh python $H/kaggle_as.py accanniez -- kaggle kernels output accanniez/mobihet-fd-bench-t4-20261017-v1 -p <scratch>
+conda run -n nckh python $H/kaggle_as.py retired-account-redacted -- kaggle kernels output retired-account-redacted/mobihet-fd-bench-t4-20261017-v1 -p <scratch>
 ```
 Đề xuất chờ owner chọn (đã gửi 14:10Z): A dồn mẫu Gaussian vào lớp hiếm local; B nâng chất lượng mẫu (lọc theo proxy /
 hỗn hợp moment); C luật gp theo prior huấn luyện thực (đổi luật khóa — cần duyệt). Mix đa kiến trúc (R2) chưa được chọn.
@@ -169,7 +169,7 @@ report_fd.py: sửa guard `gpe` cho arm không có role private (FedAvg).
 
 19:02–19:28Z md/me/mf/mb COMPLETE → AUDITED: **rej PASS** (+0,0108, tệ nhất +0,012), q2 noninferior (private +0,0001; proxy −0,124),
 p1self/p1cm ≈ gpool. **Vòng 14** ([design §Vòng 14](../../methods/full-drift/design.md); source = r13): `trietbackup/…-s42na-…-r14-v1`
-(rej:15), `minhtriethihi/…-s43nb-…-r14-v1` (rej s43), `accanniez/…-s42nc-…-r14-v1` (q2:15), push ~19:45Z.
+(rej:15), `minhtriethihi/…-s43nb-…-r14-v1` (rej s43), `retired-account-redacted/…-s42nc-…-r14-v1` (q2:15), push ~19:45Z.
 
 ## Cập nhật 17/10 ~20:30Z — chẩn đoán private chững (probe 14–15)
 
@@ -279,7 +279,7 @@ Vòng 18 push 08:03–08:04Z (source tag `20261015-r18`, dataset `<acct>/mobihet
 
 | kernel | arm (s42, ep1→15) |
 |---|---|
-| accanniez/mobihet-fd-s42sa-20261015-r18-v1 (7h) | `fd_dml_m4b_gpool_frz_gkd_cop` |
+| retired-account-redacted/mobihet-fd-s42sa-20261015-r18-v1 (7h) | `fd_dml_m4b_gpool_frz_gkd_cop` |
 | takids1909/mobihet-fd-s42sb-20261015-r18-v1 (7h) | `fd_dml_m4b_gpool_frz_gkd_pce` |
 | khanhmay0304/mobihet-fd-s42sc-20261015-r18-v1 (7h) | `fd_dml_m4b_gpool_frz_gkd_t2` |
 | nguyenminhtran060113/mobihet-fd-s42sd-20261015-r18-v1 (8,5h) | `fd_dml_m4b_gpool_frz_gkd_g512` |
@@ -312,14 +312,14 @@ trả lời đủ** — xem "Tối ưu code" dưới.
 | 17 | ra odixe0502 | gkd_la:15 | **AUDITED ~11:25Z: PASS** +0,0160 (benign +0,070, tệ nhất +0,037); rò prior +0,133 → +0,030 |
 | 17 | rb annhannh331 | gkd_kdpx:15 | **AUDITED ~11:10Z: FAIL** +0,0058 (proxy +0,016) |
 | 17 | rc minhtriethihi | gkd_la_kdpx:15 | **AUDITED ~12:55Z: PASS** +0,0195 (0,8225; proxy +0,0105) |
-| 18 | sa accanniez | gkd_cop:15 | **AUDITED ~13:00Z: FAIL** +0,0031 (syn_accept 0,48 → 0,67) |
+| 18 | sa retired-account-redacted | gkd_cop:15 | **AUDITED ~13:00Z: FAIL** +0,0031 (syn_accept 0,48 → 0,67) |
 | 18 | sc khanhmay0304 / se annhtnt | gkd_t2 / gkd_gk2 :15 | **AUDITED ~14:20Z: FAIL** −0,0058 / −0,0002 |
 | 18 | sf thuyanh316 | q4_frz_gkd:15 | **AUDITED ~14:20Z: PASS** noninferior +0,0013, byte proxy ÷7,6 |
 | 18 | sb takids1909 | gkd_pce:15 | **AUDITED ~14:25Z: FAIL** +0,0047, benign −0,053; proxy 0,8917 (+0,059) |
 | 18 | sd nguyenminhtran060113 | gkd_g512:15 | **AUDITED ~15:40Z: FAIL** +0,0014 |
 | 17 | ra odixe0502 / rb annhannh331 / rc minhtriethihi | gkd_la / gkd_kdpx / gkd_la_kdpx :15 | RUNNING (rc khởi động chậm, không kẹt); W&B ~09:05Z la ep7 +0,010, kdpx ep8 +0,007 (proxy +0,017) |
 | 17 | rd trietbackup | gkd:50 nối tiếp ep15 oc | **AUDITED ~21:20Z**: ep50 private 0,8153 (test 0,8063), proxy 0,8850 (test 0,8488) |
-| 18 | sa accanniez … sf thuyanh316 | cop / pce / t2 / g512 / gk2 / q4_frz_gkd :15 | push 08:03Z, RUNNING 08:05–08:28Z; pce/g512/q4 chưa thấy run W&B lúc 09:05Z (kiểm lại); cop ep2 +0,009 |
+| 18 | sa retired-account-redacted … sf thuyanh316 | cop / pce / t2 / g512 / gk2 / q4_frz_gkd :15 | push 08:03Z, RUNNING 08:05–08:28Z; pce/g512/q4 chưa thấy run W&B lúc 09:05Z (kiểm lại); cop ep2 +0,009 |
 
 Collect từng session (một tiến trình mỗi lần, RAM): `for s in 43pd 43pa 43pb 42pc; do ... collect_fd.py --only "fd-s$s-20261015-r16-v1"; done`,
 r17 `fd-s42{ra,rb,rc,rd}-20261015-r17-v1`, r18 `fd-s42{sa..sf}-20261015-r18-v1`; rồi `report_fd.py` (cổng R16 + vòng 17/18 trong `R16`).

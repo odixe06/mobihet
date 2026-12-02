@@ -78,7 +78,7 @@ Official test chỉ báo cáo, không chọn HP/best round/continuation; group/o
   ⚠ Bị mục tiêu16/10 thay về hướng ưu tiên; giữ làm số đo kèm.
   Full giữ protocol §1 (50×1 epoch, cosine T50, seed42, 20clients, 100%train80%), chờ r50.
   Hybrid continuation chỉ `h_hybrid`/`h_hybrid_own`; controls dùng full-validation (trùng bit-exact). hybf3 đã dừng.
-- Owner 17/10 ~05:30Z: **query quota mọi account (kể cả annhtnt/takids1909/accanniez) và dùng hết**. Thử mọi kỹ thuật
+- Owner 17/10 ~05:30Z: **query quota mọi account (kể cả annhtnt/takids1909/retired-account-redacted) và dùng hết**. Thử mọi kỹ thuật
   chống học thuộc + QProxy (owner duyệt 15/10).
 - Owner15/10 ~15:00Z: **ưu tiên thử kỹ thuật mới**, còn chỗ trống mới chạy tiếp full. Sàng lọc phương pháp bằng
   **một seed chung 42**; seed khác để sau. Duyệt FullDrift (kiểm thẳng trên full, holdout nội bộ, epoch1–6).

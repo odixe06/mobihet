@@ -1,7 +1,7 @@
 """Best FB-L arm after the full-scale pilots (docs/research/screening-fbl.md, rule locked 19/11 before push).
 
     python scripts/run_fbl_full.py audit                           # DAGSNet  -> runs/fbl-full/audit.json
-    (cd ../fl_veremi_bert && python scripts/run_fbl_pilot.py audit ARM)   # BERT, each arm -> runs/fbl-pilot/<ARM>/audit.json
+    BERT reads each arm from ../experiment/bert/runs/fbl-pilot/<ARM>/audit.json
     python scripts/gate_fbl_full.py                                -> runs/fbl-full/verdict-pilot.json
 
 An arm qualifies if its pilot verdict is PASS on both models (locked pilot gate: DAGSNet -.006/-.006, BERT -.010/-.010 vs T3,
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BERT = ROOT.parent / "fl_veremi_bert"
+BERT = ROOT.parent / "experiment" / "bert"
 ARMS = ("L4", "P4", "Q4", "L2", "P2", "Q2")
 
 

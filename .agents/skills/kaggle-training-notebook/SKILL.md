@@ -12,8 +12,20 @@ streams/resumes downloads; the helper still traverses all pages automatically an
 checks missing files. Verify expected artifacts after either path.
 `kernels push --no-run` saves a version without execution; it does not cancel a worker.
 
-Read repository-root `knowledge/local-env.md` for the measured local hardware/runtime. Short tasks run locally; multi-hour tasks run on Kaggle. The current checkout is `/home/odixe/project/mobihet`; use `nckh`.
+Read repository-root `knowledge/local-env.md` for the measured local hardware/runtime. Short tasks run locally; multi-hour tasks run on Kaggle. Use the repository that owns the experiment. This project uses the `nckh` environment.
 Choose an account by live quota and available GPU session slots, not a fixed default. Use process-scoped credentials and leave the global login unchanged. Read `references/kaggle-credentials.md` before using token-only accounts; Quota/health/plan support token-only accounts; global OAuth switches still require snapshots. Environment setup does not authorize a new GPU launch.
+
+## Shared kernel push limit
+
+When planning a launch wave, diagnosing QUEUED, or saving a kernel version, read [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md).
+Use the guarded local CLI or SDK entry point for every kernel write. The guard paces pushes (per account and
+across accounts) and the kaggle-push skill holds the intervals and the kernel-naming rule; other accounts' reads proceed during a wait.
+
+For a completed kernel that needs a continuation, start pulling and auditing as soon as its exact
+version reaches `COMPLETE`. Push the continuation only after the checkpoint passes audit and at least
+**15 minutes (900 seconds)** have elapsed since the predecessor completed. Use the Kaggle completion
+time or, if unavailable, the first verified `COMPLETE` observation. Record it with the exact ref and
+follow the shared rule for manual and automated pushes.
 
 ## Paths
 
@@ -60,7 +72,7 @@ projects). A long job started locally competes for RAM with everything else and 
 - **Kernel status:** project `watch_kaggle_batch.query` retries `QUERY_ERROR` 3× (read-only). Still `QUERY_ERROR`
   = UNKNOWN, not failed kernel, not empty slot. Check slots only for accounts you intend to push to.
 - **Mutations** (push, dataset create/version, cancel): no automatic retry. On timeout check reply/exact version first.
-- Never log tokens or child stderr; record exception class only. Waiting → local worker (`codex-long-jobs`), not model polling.
+- Never log tokens or child stderr; record exception class only. Waiting → the batch collector (step 7), not model polling.
 
 ## Route
 
@@ -124,12 +136,24 @@ projects). A long job started locally competes for RAM with everything else and 
    reserved time, including all planned simultaneous runs. After an authorized global switch, verify the new CLI identity with SDK introspection. An account with quota
    is not an account with GPUs -- zero-GPU allocation has been account-scoped here before, and
    only a run proves it. Script creation does not itself authorize launching runs.
-   Plan every free slot before waiting for a quota reset, and chain short sessions on the same owner:
+   Plan launch waves using [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md), including the first-slot
+   preference and queue diagnostics. Chain short sessions on the same owner using
    [multi-account.md](references/multi-account.md), "Scheduling short quotas". Carry the compile cache into resume sessions:
    `federated-training-speed` skill, "Session startup".
-7. Pull bulk output with `scripts/pull_kernel_output.py` through `scripts/kaggle_as.py <owner>`
-   (parallel, resumable, all-page listing, non-zero exit on gaps; one process per kernel, ~32 connections
-   in total); account credentials stay process-scoped. Require exit 0 before artifact verification.
+7. **Every push ships with its collector** (owner 22/11). Before the batch's first push, have a
+   script ready that pulls and audits each of its kernels, and start it detached the moment the
+   batch is pushed: a background poll every **20 min** (`codex-long-jobs` cadence), exact refs
+   from the push ledger, on COMPLETE/ERROR pull + the project auditor + record only audited
+   endpoints. It is read-only on Kaggle: it never pushes or continues a session.
+   A final endpoint needs no agent: the collector pulls, audits, records, and the agent does no
+   model polling. A session that needs **continuation** (below target, pilot, early stop) or a
+   FAILED audit becomes a hand-off event sent back to the working session, whose agent then
+   continues the session; arm the session's waiter as a background task so the event wakes it.
+   Single instance, one pull per exact ref: contract in
+   [pull-outputs.md](references/pull-outputs.md), "Batch collector".
+   Pull bulk output with `scripts/pull_kernel_output.py` through `scripts/kaggle_as.py <owner>`
+   (parallel, resumable, all-page listing, non-zero exit on gaps; one process per kernel, always
+   `-j 64` = maximum threads, owner 20/11); account credentials stay process-scoped. Require exit 0 before artifact verification.
    For operation/recovery read [pull-outputs.md](references/pull-outputs.md),
    [stop-session.md](references/stop-session.md), and only if needed
    [multi-account.md](references/multi-account.md). Distinguish latest batch-version status,

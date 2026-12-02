@@ -86,8 +86,8 @@ Luật khóa [verdict-r20.json](../../runs/sim-kaggle-fb/verdict-r20.json): ch�
 | N2 | `annhannh331/mh-sim-fb-n2-40-16-s42-r20/1` | 0,9071 | −0,0066 | −0,0067 | −0,0245 | 1,003× | 0,664 | 0,80 | PASS |
 | N3 | `annhtnt/mh-sim-fb-n3-45-8-s42-r20/1` | 0,9047 | −0,0090 | −0,0092 | −0,0205 | 0,999× | 0,734 | 0,85 | FAIL |
 | **N4** | `annhtnt/mh-sim-fb-n4-37-16-s42-r20/1` | **0,9072** | **−0,0064** | **−0,0067** | **−0,0184** | **1,000×** (0,9996×) | 0,622 | 0,87 | **PASS (SELECTED)** |
-| Z0 | `accanniez/mh-sim-fb-z0-nosynth-s42-r20/1` | 0,8800 | −0,0334 | −0,0338 | −0,1623 | 1,000× | 1,000 | 0,79 | REFERENCE |
-| ZK | `accanniez/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` | 0,8845 | −0,0284 | −0,0293 | −0,1493 | 1,000× | 1,000 | 0,81 | REFERENCE |
+| Z0 | `retired-account-redacted/mh-sim-fb-z0-nosynth-s42-r20/1` | 0,8800 | −0,0334 | −0,0338 | −0,1623 | 1,000× | 1,000 | 0,79 | REFERENCE |
+| ZK | `retired-account-redacted/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` | 0,8845 | −0,0284 | −0,0293 | −0,1493 | 1,000× | 1,000 | 0,81 | REFERENCE |
 
 ### Nhận định cơ chế từ kết quả
 

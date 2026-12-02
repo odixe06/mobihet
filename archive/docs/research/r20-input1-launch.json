@@ -5,7 +5,7 @@
       "arm": "R4",
       "mode": "mixed_input",
       "r_kind": "replay",
-      "account": "accanniez",
+      "account": "retired-account-redacted",
       "slug": "mh-r4-replay-mixed-input-s42-input1",
       "version": 1,
       "hp": [
@@ -61,7 +61,7 @@
       "metadata_sha256": "4c91aaa0e76606929c97dff5f9b627523e8d5eba949ba0cc305e63084780a48f",
       "replay_source_sha256": "108d314e8fc6e12393a1e5c8a6abe0ba9b6b20f4307f8e3ec68aa89e136db920",
       "replay_input": {
-        "ref": "accanniez/mh-r20-frozen-teachers-20261102",
+        "ref": "retired-account-redacted/mh-r20-frozen-teachers-20261102",
         "private": true,
         "filename": "r20-teacher-108d314e8fc6.bin",
         "compressed_sha256": "f93d72b985dc0dce3ed9a7dfde5ea299a073fea3421d337939e4b65cc3c28849",

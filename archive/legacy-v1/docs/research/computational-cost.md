@@ -112,7 +112,7 @@ bộ nhớ chưa khởi tạo) và ~6 lần đồng bộ host/bước (`assert i
 index-put, kiểm `draw`). Đã gỡ (kiểm hoãn tới cuối epoch, đếm skip AMP trên GPU, `masked_fill`, `fill_uninitialized_memory
 = False`): **34,0 → 26,9 ms/bước (−21 %)**, state/packet/log bit-exact. T4 production đo 26–27 ms/bước nhưng compute GPU chỉ
 ~12 ms ⇒ CPU là nút thắt; thêm `--workers W` (client chia cho W tiến trình, GPU xoay vòng, bit-exact — test `par`).
-Benchmark T4 `accanniez/mobihet-fd-bench-t4-20261017-v1` (COMPLETE 17:13Z; 2048 bước gpool client 17, không train thật):
+Benchmark T4 `retired-account-redacted/mobihet-fd-bench-t4-20261017-v1` (COMPLETE 17:13Z; 2048 bước gpool client 17, không train thật):
 
 | cấu hình | ms/bước/tiến trình | tổng bước/s (2×T4) |
 |---|---:|---:|

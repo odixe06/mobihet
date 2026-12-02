@@ -23,7 +23,7 @@ Không kết luận đủ r50 từ COMPLETE. Full state 2 rank giữ remote, kh�
 
 Owner phiên này cho tận dụng quota ngắn. `run_y50.py` dùng cap=min(phần còn lại, gpu_left/1,15), chỉ push khi cap ≥1,21h
 (1h setup/import/I/O +0,21h/round); tối đa6session, cùng owner, giữ đích/lịch cosine50.
-Quota live: novahihi1,71h, nguyetquedo1,60h, accanniez1,45h; outlookcheck3,01h dùng chung Y0/Y6, recheck trước từng push.
+Quota live: novahihi1,71h, nguyetquedo1,60h, retired-account-redacted1,45h; outlookcheck3,01h dùng chung Y0/Y6, recheck trước từng push.
 Cache npy public + compile giữ nguyên; Inductor tar được import từ parent, xuất lại cuối session.
 
 Worker cũ PID91331/91332 mất sau tắt máy. Hai worker mới qua codex-long-jobs, poll1200s:

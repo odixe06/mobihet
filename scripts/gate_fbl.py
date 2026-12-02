@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.run_sim_budget import rounds  # noqa: E402
 from scripts import compute_executed as CE  # noqa: E402
 
-BERT = ROOT.parent / "fl_veremi_bert"
+BERT = ROOT.parent / "experiment" / "bert"
 GATE_TB, GATE_END, GATE_COST, GATE_EXEC, GATE_BASE = -.007, -.008, 1.01, 1.01, .001
 BASES = ("S0", "N4c", "N2c")
 OUT = ROOT / "runs/sim-kaggle-fbl"

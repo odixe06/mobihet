@@ -32,8 +32,8 @@ Google Drive is a legacy restore/migration source, never an upload fallback; obj
   what changed, failed or looks suspect; an old PASS is still not proof for new files before deletion.
 - Run a long `dvc push` once, in the background, and wait for its exit. Do not poll progress or scan/hash the remote while it
   runs; a quiet log is not a stall (local-filesystem transfers can be serial even with `-j`).
-- After the push, one `dvc status -c <targets>` is the verification. List or hash remote objects by hand only when it reports a
-  problem or a cleanup needs object-level checks.
+- After a native push, verify once with `dvc status -c <targets>`. For direct rclone transfers, follow the cloud
+  object verification in the throughput reference.
 
 ## 1. Inspect the delta
 
@@ -52,6 +52,10 @@ restore needs. A successful push to the sync folder is the filesystem backup; re
 wait for it. Do not assume Windows/WSL or OneDrive Desktop; resolve paths from the backup record.
 
 ## 3. Add and push
+
+For bulk uploads, use [DVC upload throughput](references/dvc-transfer.md) to choose the fastest verified path
+for the configured backend. Prefer direct rclone to the same cloud path for large OneDrive mount transfers
+when the selected DVC objects are cached and the mapping is confirmed. Tune concurrency from measured new bytes.
 
 ```bash
 dvc init && dvc remote add -d onedrive "/path/to/OneDrive/<backup-folder>/dvc-storage" && dvc config cache.type hardlink,copy   # new repo

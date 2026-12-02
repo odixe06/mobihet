@@ -132,7 +132,7 @@ def stage(parent, owner, slug):
             break
     else:
         raise RuntimeError(("dataset not ready; inspect, no push", ref))
-    ls = run(sys.executable, str(ROOT.parent / "fl_veremi_bert/scripts/list_dataset.py"), ref).stdout
+    ls = run(sys.executable, str(ROOT.parent / "experiment/bert/scripts/list_dataset.py"), ref).stdout
     got = dict(x.split(",") for x in ls.split())
     assert all(int(got[f]) == (upload / f).stat().st_size for f in ("state.pt", "state_rank1.pt")), ls[:300]
     res = dict(ref=ref, round=rr, parent=st["ref"], state_bytes=(upload / "state.pt").stat().st_size, listing=ls)

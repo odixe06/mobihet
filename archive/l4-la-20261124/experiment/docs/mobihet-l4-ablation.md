@@ -52,7 +52,7 @@ Lưu ý A4: Q gộp fp32 có tổng hàng < 1 khi một xe có lớp c nhưng ro
 
 ## Kiểm chứng Kaggle (2×T4, toàn bộ 5.343 xe)
 
-Mixed case2 seed 42, pilot 2 round. Macro-F1 r2 của đối chứng `none` là .676158 (`accanniez`) và .676146 (`chiencosieuhang`, cùng
+Mixed case2 seed 42, pilot 2 round. Macro-F1 r2 của đối chứng `none` là .676158 (`retired-account-redacted`) và .676146 (`chiencosieuhang`, cùng
 notebook). Pilot L4 gốc (`gaming3/mixl4-case2-s42/1`) là .676016. Ở r1 lệch 668/9.347.679 dòng test, loss lệch ở chữ số thứ 7.
 Source thực thi chỉ khác L4 gốc ở wrapper `cost_scope` (`nullcontext`). L4 trên 2×T4 vì vậy **không tái lập bit-exact giữa các
 phiên**: cộng atomic CUDA (`index_put_(accumulate=True)`, scatter trong backward) đổi thứ tự cộng float. Tương đương code chứng minh

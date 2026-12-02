@@ -67,11 +67,11 @@ Vòng 6–7 AUDITED (17/10 ~21:05–21:43Z). **Vòng 8–9** (plan 17/10; source
 Vòng 8–10 (17 kernel, thêm vòng 10 s43) AUDITED 17/10 ~04:40Z, `w` (horizon ep15 s43) ~08:20Z: **`gpool` PASS hai seed**,
 m4b horizon s43 PASS; kdcap/frz/FedDyn/SCAFFOLD/JS FAIL ([kết quả](../../methods/full-drift/results.md)). Collect sau khi máy ngủ: 4 tiến trình `--only` rời nhau.
 
-Vòng 11 (tag `20261015-r11`, datasets `accanniez|takids1909/mobihet-fulldrift-src-20261015-r11` 48 file PASS; [cổng §Vòng 11](../../methods/full-drift/design.md)):
+Vòng 11 (tag `20261015-r11`, datasets `retired-account-redacted|takids1909/mobihet-fulldrift-src-20261015-r11` 48 file PASS; [cổng §Vòng 11](../../methods/full-drift/design.md)):
 
 | kernel | GPU0 | GPU1 |
 |---|---|---|
-| accanniez/mobihet-fd-s42la-20261015-r11-v1 (5,4h) | fd_dml_m4b_gpool_kd2 | fd_dml_m4b_gpool_kdpx |
+| retired-account-redacted/mobihet-fd-s42la-20261015-r11-v1 (5,4h) | fd_dml_m4b_gpool_kd2 | fd_dml_m4b_gpool_kdpx |
 | takids1909/mobihet-fd-s42lc-20261015-r11-v1 (11h) | fd_dml_m4b_gpool:15 | fd_dml_m4b_gpool_gw2 |
 
 PUSHED 08:23Z, QUEUED ~1,5h, RUNNING ~09:55Z (W&B có bước train). Test local `--part r11`: arm cũ bit-exact so stage r10;

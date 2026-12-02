@@ -1,7 +1,7 @@
 """Core r50 bottleneck vs oracle/FedAvg/APFed/centralized from audited own-test CMs (seed42); read-only, no training."""
 import json,sys,numpy as np
 from pathlib import Path
-R=Path('/home/odixe/project/mobihet'); B=Path('/home/odixe/project/fl_dagsnet_veremi_v2/runs/pulls')
+R=Path('/home/odixe/project/mobihet'); B=R.parent/'experiment/runs/pulls'
 sys.path.insert(0,str(R))
 from scripts.research_metrics import client_f1
 n=np.load(R/'evidence/research-data/train_counts.npy'); cnt=n; n=n.sum(1)

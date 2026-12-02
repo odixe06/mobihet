@@ -9,7 +9,7 @@ Batch continuation dùng xác nhận này, không gọi quota ba account; mỗi 
 |---|---|---|---|
 | annhtnt | annhtnt@gmail.com | `annhtnt.credentials.json` | `annhtnt.mcp-token` |
 | takids1909 | takids1909@gmail.com | `takids1909.credentials.json` | `takids1909.mcp-token` |
-| accanniez | accanniez@gmail.com | `accanniez.credentials.json` | `accanniez.mcp-token` |
+| retired-account-redacted | retired-account-redacted@gmail.com | `retired-account-redacted.credentials.json` | `retired-account-redacted.mcp-token` |
 | nguyenminhtran060113 | nguyenminhtran060113@gmail.com | `nguyenminhtran060113.credentials.json` | `nguyenminhtran060113.mcp-token` |
 
 Thư mục credential mode0700; bearer mode0600. Email là metadata do chủ dự án cung cấp,
@@ -43,7 +43,7 @@ Account active CLI lúc đó là `thuyanh316` (owner đăng nhập), không ản
 Phân việc: annhannh331 + anhtruong1909 → FullDrift seed42; thuyanh316 → dự trữ full continuation.
 `odixeuit`/`minhtrit06` bị 403 khi **tạo** dataset (đọc/push kernel vẫn được) — dùng dataset share từ owner gốc.
 
-17/10/2026 ~05:30Z owner: **được query quota mọi account, kể cả annhtnt/takids1909/accanniez**, và dùng hết.
+17/10/2026 ~05:30Z owner: **được query quota mọi account, kể cả annhtnt/takids1909/retired-account-redacted**, và dùng hết.
 (Cũ, 16/10 ~04:00Z: không dùng `kaggle_account.py quota`; ba account trên từng bị cấm query.)
 Đọc từng account bằng `kaggle_account.account_quota(user)`. Quota live và reset (17/10 00:00Z) ghi ở
 [bàn giao](continuation-2026-10-15-evening.md) mục "Dừng phiên 16/10 ~04:30Z".

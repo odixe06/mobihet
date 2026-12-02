@@ -1,6 +1,6 @@
 # P20 — sự cố số học trước round1, 01/11/2026
 
-P21 `accanniez/mh-p21-proxy-hybrid-s43/1` lỗi trước commit round1. Chưa có kết quả performance;
+P21 `retired-account-redacted/mh-p21-proxy-hybrid-s43/1` lỗi trước commit round1. Chưa có kết quả performance;
 không dùng sự cố này để kết luận proxy teacher hoặc hybrid distillation không hiệu quả.
 
 ## Bằng chứng đã kiểm
@@ -29,7 +29,7 @@ không replay state P21 hoặc thay proof2T4. Artifact đã audit:2fixtureSHA đ
 RTX3050sm86/torch2.13. Không tái hiện lỗi; chưa phân biệt được runtime/compiled/backward/postepochBN.
 Receipt `runs/p-study/numerics-probe/verification.json`.
 
-Probe tiếp `accanniez/mh-p21-numerics-t4-20261101/1`:source P frozen + diagnosticwrapper,
+Probe tiếp `retired-account-redacted/mh-p21-numerics-t4-20261101/1`:source P frozen + diagnosticwrapper,
 full5343/2rank/seed43/cùng round1, giữ fallback backend như driver gốc. Wrapper ghi compilegate từngrank,
 finiteprob từnggroup; nếu gặp NaN, kiểm parameters/BN/synthetic và inferenceFP32 tại cùng state/input,
 trace BNFP16. Không own-test eval, không export rawrows/privateweights, không W&Bkey.
@@ -72,12 +72,12 @@ Source trước/sau khớp; `runs/p-study/recovery-p21/preflight-verification.js
 Đây là local sm86; T4probe cũ fullround1 là bằng chứng bổ sung, không proof mọi20round hoặc xác định rootcause.
 
 [Manifest recovery](../../../docs/research/p21-recovery-launch.json) giữ original8overlay/SHA/HP, thêm guardentrypoint, slug mới
-`accanniez/mh-p21-hybrid-s43-recovery1/1`. Worker launch/watch1200s/pull/audit ở bàn giao;
+`retired-account-redacted/mh-p21-hybrid-s43-recovery1/1`. Worker launch/watch1200s/pull/audit ở bàn giao;
 chỉ pushreceipt mới xác nhận remote, chưa nhận seed43F1 trước fullaudit20round.
 
 ## Recovery đã đóng, 02/11/2026
 
-`accanniez/mh-p21-hybrid-s43-recovery1/1` đã collect/audit20round, cảhai T4 compilegatePASS,
+`retired-account-redacted/mh-p21-hybrid-s43-recovery1/1` đã collect/audit20round, cảhai T4 compilegatePASS,
 20finiteguardrecord/rank và skippedfraction0. Đã tái kiểm artifact/source/CM/teacherchain, dựng lại20proxy snapshot strict.
 [Kết quả bổ sung](results-p21-recovery.md) hoàn tất C10seed43; originalP21FAIL và báo cáo31run giữ nguyên.
 Guard/recoveryPASS chưa tái hiện hoặc xác định nguyên nhân NaN gốc, không gọi là numericalrootcausefix.

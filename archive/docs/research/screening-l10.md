@@ -28,7 +28,7 @@ Headline r10, khôngbest-round/HPsearch. Đây là screening thích nghi từ K,
 | L7 |43|khanhmay0304|mh-l7-softgatefix-s43|C+R+Ssoft |
 | L8 |42|catbaochau|mh-l8-combowire-s42|C+a·Ssoft |
 | L9 |43|odixeuit|mh-l9-combowire-s43|C+a·Ssoft |
-| L10 |42|accanniez|mh-l10-gatewire-s42|C+a·(R+Ssoft) |
+| L10 |42|retired-account-redacted|mh-l10-gatewire-s42|C+a·(R+Ssoft) |
 | L11 |43|minhtran0601|mh-l11-gatewire-s43|C+a·(R+Ssoft) |
 
 R1 mọi cell đều C+Shard vì chưa cóQ. Dose64 mọi bước, syntheticlabel cân bằng16lớp.

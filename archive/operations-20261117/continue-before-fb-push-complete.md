@@ -30,8 +30,8 @@ Không sửa notebook/HP/source đã khóa; mỗi ref dưới là version1:
 | N2 | `annhannh331/mh-sim-fb-n2-40-16-s42-r20/1` |
 | N3 | `annhtnt/mh-sim-fb-n3-45-8-s42-r20/1` |
 | N4 | `annhtnt/mh-sim-fb-n4-37-16-s42-r20/1` |
-| Z0 | `accanniez/mh-sim-fb-z0-nosynth-s42-r20/1` |
-| ZK | `accanniez/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` |
+| Z0 | `retired-account-redacted/mh-sim-fb-z0-nosynth-s42-r20/1` |
+| ZK | `retired-account-redacted/mh-sim-fb-zk-nosynth-qreal-s42-r20/1` |
 
 Job `mh-fb-launch-20261117` (supervisor17367) **failed13:48:52**, deliveryqueue nhận; completion đã xử lý.
 Log `runs/sim-kaggle-fb/launch-recovery.log`; state `~/.codex/long-jobs/jobs/mh-fb-launch-20261117/state.json`.
@@ -54,7 +54,7 @@ Bản sửa auth: `scripts/kaggle_as_bounded.py` cài route/timeout **trước**
 Cài trong tiến trình; helper skill frozen/SDK/credential không sửa. Regression3/3PASS (kể cả argv và timeout khi auth).
 Đủ8receipt → ghi launch-complete → start watcher duy nhất `mh-sim-fb-watch-20261117`.
 Worker hiện sở hữu ledger. Không start launcher/collector/watcher thứ hai hoặc sửa worker đang chạy.
-Quota/slot đã đọc mới: novahihi12,618h; annhannh33111,485h; annhtnt10,897h; accanniez10,443h;
+Quota/slot đã đọc mới: novahihi12,618h; annhannh33111,485h; annhtnt10,897h; retired-account-redacted10,443h;
 không active/unknown, reserved0 ở inventory; mỗi account2×2,75h +15% =6,325h. Launcher kiểm lại quota/input/slug trước mutation.
 Receipt `quota-recovery.json` giữ toàn inventory; `quota.json` chỉ4owner được chọn, `quota-claude.json` giữ lần đọc cũ.
 `takids1909` loại vì còn QUERY_ERROR; anhtruong1909 quota ConnectTimeout, dinhan25 list timeout; không suy slot trống từ lỗi.

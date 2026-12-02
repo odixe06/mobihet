@@ -22,7 +22,7 @@ Snapshot mốc pilot20; bàn giao sống: docs/operations/continue.md. Không d�
 |---|---|---|
 | Y3 noQ42 | 27→50 | parent `novahihi/mh-y3-noq-s42-r50-c2/1`; fullstate đã verify, receiver `dinhan25` đang verify private dataset |
 | Y4 noQ43 | 26→50 | parent `nguyetquedo/mh-y4-noq-s43-r50-c2/1`; receiver `minhtriethihi`, dataset ready/SHA verified |
-| Y5 nofloor42 | 20→50 | parent `accanniez/mh-y5-nofloor-s42-r50-c2/1`; receiver `anhtruong1909`, dataset ready/SHA verified |
+| Y5 nofloor42 | 20→50 | parent `retired-account-redacted/mh-y5-nofloor-s42-r50-c2/1`; receiver `anhtruong1909`, dataset ready/SHA verified |
 | Y6 nofloor43 | 47→50 | parent `outlookcheck/mh-y6-nofloor-s43-r50-c2/1`; receiver `heykewtiie`, dataset ready/SHA verified |
 | Z0 standard42 | 20/20 audit PASS | `trietbackup/mh-z0-stdcop-s42-t4r2-p20-c3/1`; pilot gate FAIL, đã dừng |
 | Z1 standard43 | 20/20 audit PASS | `odixeuit/mh-z1-stdcop-s43-t4r2-p20-c3/1`; pilot gate FAIL, đã dừng |

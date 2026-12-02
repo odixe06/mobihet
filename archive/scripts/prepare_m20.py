@@ -11,7 +11,7 @@ OUT = ROOT / "runs/m-study"
 OVERLAY = ["methods/mobihet.py", "methods/mobihet_diagnostics.py", "methods/mobihet_teacher.py",
            "methods/mobihet_external_diagnostic.py", "scripts/run_fl.py"]
 ACCOUNTS = ["nguyenminhtran060113", "thuyanh316", "minhtriethihi", "annhtnt", "takids1909", "annhannh331",
-            "trietbackup", "khanhmay0304", "catbaochau", "odixeuit", "accanniez", "minhtran0601",
+            "trietbackup", "khanhmay0304", "catbaochau", "odixeuit", "retired-account-redacted", "minhtran0601",
             "anhtruong1909", "dinhan25", "minhtrit06", "odixe0502"]
 CELLS = [("aug", dict(no_kd=True, real_kd=False)),
          ("soft", dict(real_kd=False)),

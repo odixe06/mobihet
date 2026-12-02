@@ -1,6 +1,6 @@
 # P21 recovery — đủ10metric own-test, 20round
 
-`accanniez/mh-p21-hybrid-s43-recovery1/1`; logicalP21/C10seed43, fresh r1–20/cosine50, PASS_BOUNDED.
+`retired-account-redacted/mh-p21-hybrid-s43-recovery1/1`; logicalP21/C10seed43, fresh r1–20/cosine50, PASS_BOUNDED.
 5343DAGSNetW1; mỗi xe chấm own-test, gộp9347679row. Headline r20, không chọn bestround.
 accuracy = precision_micro = recall_micro = recall_weighted = f1_micro.
 

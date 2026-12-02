@@ -65,7 +65,7 @@ hiện hành → catalog lịch sử → snapshot archive. Không lấy một c�
 Điểm vào: [CONTEXT](CONTEXT.md), [LESSONS kỹ thuật](LESSONS.md),
 [LESSONS vận hành](docs/operations/lessons.md), [bàn giao sống](docs/operations/continue.md).
 Nguồn so sánh: [comparison.md](docs/research/comparison.md), [comparison.json](docs/research/comparison.json),
-[builder BERT](../fl_veremi_bert/scripts/build_project_comparison.py).
+[builder BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/scripts/build_project_comparison.py).
 JSON chứa `evidence` theo seed/view/source, `performance`, `communication`, `client_compute`, `server_compute`.
 
 HEAD workspace khi rà soát 17/11: MobiHet `1cc91d9673ba18ceacef35d5aedbf54da080cf1a`,
@@ -127,9 +127,9 @@ Số dataset lấy từ hồ sơ canonical/audit support; phiên này không sca
 
 ## 4. Model và protocol công bằng
 
-Nguồn: [protocol DAGSNet](docs/research/protocol.md), [protocol BERT](../fl_veremi_bert/docs/research/protocol.md),
-[DAGSNet](knowledge/dagsnet.md), [FeatureBERT](../fl_veremi_bert/knowledge/bert.md),
-[BERT parity](../fl_veremi_bert/docs/research/v2-parity.md).
+Nguồn: [protocol DAGSNet](docs/research/protocol.md), [protocol BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/protocol.md),
+[DAGSNet](knowledge/dagsnet.md), [FeatureBERT](https://github.com/odixe06/fl_veremi_bert/blob/main/knowledge/bert.md),
+[BERT parity](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/v2-parity.md).
 
 | Chung | Cấu hình khóa |
 |---|---|
@@ -147,7 +147,7 @@ Nguồn: [protocol DAGSNet](docs/research/protocol.md), [protocol BERT](../fl_ve
   Bốn nhánh Dense/Google/Alex/Squeeze, head hidden256. W0.75 từng đạt gate centralized nhưng owner giữ W1.
 - **FeatureBERT**, không phải BERT ngôn ngữ pretrained: 77 token feature + CLS; d64, 2 encoder layer,
   4 attention head, FFN128, post-LN, dropout0.1; **77.904 tham số, không BN buffer**, CLS hidden64.
-  Code [bert.py](../fl_veremi_bert/core/bert.py), [grouped.py](../fl_veremi_bert/core/grouped.py).
+  Code [bert.py](https://github.com/odixe06/fl_veremi_bert/blob/main/core/bert.py), [grouped.py](https://github.com/odixe06/fl_veremi_bert/blob/main/core/grouped.py).
   Ít tham số hơn DAGSNet nhưng FLOPs forward cao hơn: **10.225664 vs 4.452096 MFLOP/dòng**.
 - Baseline DAGSNet nằm repo `fl_dagsnet_veremi_v2`; BERT port kiểm AST20 gate giữ data/train/method semantics.
 - Baseline production `group_rows=8192`, T3 frozen build `4096`. Đây là khác biệt hạ tầng phải công khai khi so wall time.
@@ -237,7 +237,7 @@ Các số dưới là bản r50 đã audit3seed41/42/43, đã bổ sung pFedES c
 
 pFedES không phải kênh chỉ-xác-suất; trao tham số extractor nhỏ. Prototype/representation khác chiều không tự là
 giải pháp cho arbitrary model heterogeneity. Danh mục và deviation từng baseline:
-[methods BERT](../fl_veremi_bert/docs/research/methods.md), docstring `methods/<alias>.py` ở repo baseline.
+[methods BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/methods.md), docstring `methods/<alias>.py` ở repo baseline.
 
 T3 DAGSNet seed41/42/43: **.907866023 / .907678902 / .908324032**;
 mean ± sampleSD **.907956319 ± .000331909**.
@@ -283,8 +283,8 @@ Scaler dataset là preprocessing chung; nếu tính end-to-end preprocessing ph�
 | LwFedNIDS, model tỉa | 1.288 | 5.880 |
 
 T3 ≈**1.652× FedAvg** ở mỗi model; thấp hơn APFed nhưng cao hơn prototype methods.
-Nguồn: [comparison](docs/research/comparison.md), [cost BERT](../fl_veremi_bert/docs/research/cost.md),
-[cost.py BERT](../fl_veremi_bert/scripts/cost.py), `../fl_dagsnet_veremi_v2/scripts/cost.py`.
+Nguồn: [comparison](docs/research/comparison.md), [cost BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/cost.md),
+[cost.py BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/scripts/cost.py), `../fl_dagsnet_veremi_v2/scripts/cost.py`.
 Baseline đo round2 toyCPU bằng FlopCounterMode, gồm matmul/conv/bmm/SDPA, không đếm đầy đủ
 elementwise/optimizer/codec/eval/bootstrap. PerFed-SKD compute hiện chuẩn hóa theo dòng xe được chọn;
 so total-network phải nhân đúng participation/data, không chỉ đặt FLOP/dòng cạnh nhau.
@@ -451,7 +451,7 @@ Nguồn duy nhất cho arm/luật/kết quả: [screening-lite2](docs/research/s
 **Việc tay:** đính kèm chính `task_brief.md` vào Fable 5.2 nếu Fable không có filesystem. Dùng nguyên nội dung, gồm §13–15. Các link relative chỉ truy nguồn; không tự gửi nội dung repo. Chưa cần thao tác Kaggle/token/dataset để tổng hợp brief.
 
 Đã chốt pFedES cuối: seed41 BERT Macro-F1 .873799410; mean3seed .873955730±.001220923.
-[Audit receipt](../fl_veremi_bert/docs/research/pfedes-final-audit.json) giữ full10metric/source/parent/state và giới hạn.
+[Audit receipt](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/pfedes-final-audit.json) giữ full10metric/source/parent/state và giới hạn.
 Vận hành cũ đã [archive](archive/operations-20261116/README.md); scripts còn dùng theo [index](scripts/README.md).
 
 
@@ -489,8 +489,8 @@ receipt thật thay câu “pilot BERT đang chạy” trong bàn giao cũ.
 | f1_micro | .913480341 | .919983025 |
 | f1_weighted | .906307012 | .907384285 |
 
-Nguồn DAGSNet: [audit](runs/lite2-full/audit.json). BERT: [audit receipt](../fl_veremi_bert/runs/lite2-pilot/audit.json),
-[rounds thật](../fl_veremi_bert/artifacts/lite2-pulls/flb-lite2-bu1-s42-r20/flb-lite2-bu1-s42-r20/rounds.jsonl).
+Nguồn DAGSNet: [audit](runs/lite2-full/audit.json). BERT: [audit receipt] (`fl_veremi_bert/runs/lite2-pilot/audit.json`, repo đã xóa local, file không có trên GitHub),
+[rounds thật] (`fl_veremi_bert/artifacts/lite2-pulls/flb-lite2-bu1-s42-r20/flb-lite2-bu1-s42-r20/rounds.jsonl`, repo đã xóa local, file không có trên GitHub).
 BERT bounded auditor kiểm CM 5.343×16×16/support/10metric, source/HP, LR, finite snapshot và đủr1–20;
 không có state2rank local trong pull này, chưa chứng minh strict private-bank resume toàn mạng.
 BERT skip r20 ≈4,94e-6, mọi client có applied step; không viết “skip0” cho BERT.
