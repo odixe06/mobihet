@@ -135,7 +135,7 @@ trỏ `dispatch6.pid`). Phiên mất ⇒ kiểm `ps -p $(cat runs/gen-full/watch
 ## MobiHet (nền)
 
 - Owner 24/11: **MobiHet = FB-L L4 bỏ logit adjustment** (`la_mode=off`), tên `mobihet`. Kết quả R50 9 kịch bản, ablation, compute/byte
-  ở repo experiment ([MobiHet](../../../experiment/docs/trial/mobihet.md)). L4 có LA là lịch sử ([archive](../l4-la-20261124/README.md)).
+  ở repo experiment ([MobiHet](../../../experiment/docs/archive/mobihet-pre-dt/mobihet.md)). L4 có LA là lịch sử ([archive](../l4-la-20261124/README.md)).
 - `methods/mobihet_budget.py` được `../experiment/scripts/build_bert_l4_ablation.py` pin theo SHA-256: **không sửa**.
 
 ## Git / backup

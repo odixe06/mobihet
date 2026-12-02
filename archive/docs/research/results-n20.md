@@ -2,7 +2,7 @@
 
 **8/8 run version1 đủ20round, artifact audit PASS.** RealKD tiếp tục đổi lợi ích giữa các lớp;
 fallback có thể gây dao động cả khi tắt realKD. Chưa có phương án thắng đồng đều hoặc giải quyết tổng quát hóa.
-[Thiết kế khóa](screening-n20.md), [cơ chế và reference đã thử](../../../docs/research/method.md), [đủ10metric](metrics-n20.md).
+[Thiết kế khóa](screening-n20.md), [cơ chế và reference đã thử](../../mobihet-pre-dt/method.md), [đủ10metric](metrics-n20.md).
 
 ## Bằng chứng và phép so
 

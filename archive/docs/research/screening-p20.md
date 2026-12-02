@@ -120,7 +120,7 @@ Poll1200s bằng codex-long-jobs, không modelpollwaiting; earlyterminal đượ
 
 ## Reference đúng thành phần
 
-ClassQ/KL kế thừa [method](../../../docs/research/method.md). Perinputconsensus và serverensemble→proxy là adaptation của
+ClassQ/KL kế thừa [method](../../mobihet-pre-dt/method.md). Perinputconsensus và serverensemble→proxy là adaptation của
 [FedMD §2.2](https://arxiv.org/html/1910.03581v1#S2.SS2) và [FedDF §3](https://arxiv.org/html/2006.07242v3#S3),
 khác bài gốc: syntheticcopula seed thay publicdataset, không uploadprivateweights, weightedprobabilities thay logitmean,
 16class/5343client và protocolDAGSNet của dự án. Không gọi reproduce nguyên bài hoặc chuyển gain paper sang VeReMi.

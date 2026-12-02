@@ -19,4 +19,4 @@ Audit CM/source/HP/support/10metric PASS; seed41 bổ sung full state/RNG hai ra
 
 Nguồn: `runs/t3-s41/audit.json` (T341), `runs/b21-r50/audit.json` (T3P/T343). CBB là đối chứng, không dùng kết quả CBB thay T3.
 
-T3: S64→64/M64→32/L48→16 từr26,floor16. Luật/code: [method](method.md), [B21](screening-dose-b21.md). Ranking hai kiến trúc và cost đang tổng hợp sau audit BERT; trạng thái [continue](../operations/continue.md).
+T3: S64→64/M64→32/L48→16 từr26,floor16. Luật/code: [method](method.md), [B21](../../docs/research/screening-dose-b21.md). Ranking hai kiến trúc và cost đang tổng hợp sau audit BERT; trạng thái [continue](../../docs/operations/continue.md).

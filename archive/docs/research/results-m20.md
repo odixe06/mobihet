@@ -1,7 +1,7 @@
 # M20 — kết quả và chẩn đoán, 01/11/2026
 
 **16/16 run version1 hoàn tất và audit đủ20round.** Own-test từng xe là chính; chưa chốt phương pháp tổng.
-Full5343xe, cosine50, seed42/43, DAGSNetW1; [thiết kế đãkhóa](screening-m20.md), [cơ chế](../../../docs/research/method.md).
+Full5343xe, cosine50, seed42/43, DAGSNetW1; [thiết kế đãkhóa](screening-m20.md), [cơ chế](../../mobihet-pre-dt/method.md).
 
 ## Bằng chứng và phạm vi
 

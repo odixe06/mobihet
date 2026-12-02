@@ -73,7 +73,7 @@ không tự đổi headlineprotocol. Không mở lại GMM/MADE/BNsplit hoặc t
 
 ## Reference đúng thành phần
 
-ClassQ/KL kế thừa [method](../../../docs/research/method.md): FD/KD adaptations đã dùng. Inputconsensus tiếp nối C7/P20,
+ClassQ/KL kế thừa [method](../../mobihet-pre-dt/method.md): FD/KD adaptations đã dùng. Inputconsensus tiếp nối C7/P20,
 tham khảo [FedMD](https://arxiv.org/abs/1910.03581); copulasharedqueries/countweightedprobability khác publicdata/logitmean của bài.
 Q không có serverproxy nên không gán FedDFproxyfit cho các cell Q. Mixedsupport/sqrtinputweight/reception là giả thuyết dự án;
 không reference PCGrad/FedAUX như thành phần đã triển khai.

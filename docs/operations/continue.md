@@ -5,7 +5,7 @@ Snapshot: [02/12 sáng (chi tiết wave 6–12, code GEN/ablation)](../../archiv
 
 [Thiết kế MobiHet DT](../../../experiment/docs/research/mobihet-dt.md) ·
 [Ablation G0/NB/NC](../../../experiment/docs/research/mobihet-ablation.md) ·
-[Trial trước DT](../../../experiment/docs/trial/README.md)
+[archive trước DT](../../../experiment/docs/archive/mobihet-pre-dt/README.md)
 
 Ưu tiên ablation 5k trước 10k. Model nhỏ lấy account ít quota, model lớn lấy account nhiều quota.
 
@@ -23,12 +23,10 @@ Tất cả log bên dưới nằm trong `runs/gen-full/`.
 | `mobihet-dt-results-20261202` | 11213 | `dt-results.log` | Xuất 10 metric khi đủ R50, báo lại khi audit lỗi cần xử lý |
 | `mobihet-dt-release-20261202` | 9830 | `release-dt.log` | Pull output đầy đủ, SHA-256 từng file và asset, restore mẫu, publish khi đủ 108 ô R50 |
 
-Collector và dispatcher cũ đã dừng. Tiếp tục từ `watch-state.json` và `push-ledger.jsonl`.
-Wave 11 ghi nhận `sunny070306/ginger-gulch/1` sau khi xác minh lần push cũ không có ref
-trên owner cũ. Lúc 12:31, wave 11 có 16/36 receipt. `hunhtnduytn/sepia-lough` lỗi DNS
-trước `SaveKernel`; notebook SHA khớp, đọc lại theo owner xác nhận ref chưa truy cập được.
-Dispatcher đã nối xong. Wave 11 có đủ **36/36 exact ref** duy nhất, khớp plan và SHA-256 notebook. Collector
-tiếp tục pull/audit. Wave 12 đã submit **36/36 ô ngoài FeatureBERT**, khớp plan và SHA-256 notebook. FeatureBERT gate đã PASS. CPU xác minh bit-exact none/DT và KM codec; RTX 3050 xác minh DT/G0/NB/NC R1/R2. Đã submit 1/9 FeatureBERT, còn 8 ô chờ slot/quota. Ledger giữ exact ref. [GitHub Release và biên nhận](backup.md#github-release--mobihet-dt-5k).
+Wave 11 có **36/36 exact ref** duy nhất. Wave 12 đã submit **36/36 ô ngoài FeatureBERT**.
+CPU xác minh bit-exact none/DT và KM codec. Gate FeatureBERT trên RTX 3050 đã PASS DT/G0/NB/NC ở R1/R2.
+Wave 12 đã submit **1/9** ô FeatureBERT (`minhtrit06/vetch-cottage/1`), còn 8 ô chờ slot/quota.
+[GitHub Release và biên nhận](backup.md#github-release--mobihet-dt-5k).
 
 ## Kết quả
 
@@ -63,8 +61,6 @@ Roster và quota live lấy từ credential host và ledger. `tkayyy` và `trtai
 
 ## Git / backup
 
-- Git `main` = `ba4f5db`. Working tree có thay đổi chưa commit (phiên trước + docs 01–02/12); repo experiment có code mới 02/12
-  chưa commit (mục "Lệnh và đường dẫn"). Chưa được yêu cầu commit.
 - DVC đã gỡ khỏi repo 26/11; kết quả cũ ở ZIP OneDrive ([backup](backup.md)). Pull GEN nằm ở `runs/gen-full/pulls/`. DT và ablation đang backup riêng trên GitHub Release.
 
 ## Việc tay

@@ -1,6 +1,6 @@
 # Sinh trực tiếp từ conditional statistics — sau pair-probe FAIL
 
-06/11/2026. Owner hỏi phương án tiếp; đây là đề xuất dựa trên [probeFAIL](results-pair-generator.md), chưa implement/launch. Ràng buộc và protocol giữ như [proposal](../../../docs/research/proposal.md). Nguồn tree/marginal fitting: [primary](../../../docs/research/generator-primary-sources.md).
+06/11/2026. Owner hỏi phương án tiếp; đây là đề xuất dựa trên [probeFAIL](results-pair-generator.md), chưa implement/launch. Ràng buộc và protocol giữ như [proposal](../../mobihet-pre-dt/proposal.md). Nguồn tree/marginal fitting: [primary](../../../docs/research/generator-primary-sources.md).
 
 ## Vấn đề thật vừa đo
 

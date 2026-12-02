@@ -23,7 +23,7 @@ Verdict giữ nguyên như lúc đóng; số ở doc gốc. Trạng thái: **nh�
 | B15 | SAM ρ .05 | FAIL hai seed (hại xe nhỏ) — đóng | [B15](screening-sam-b15.md) |
 | B14 | uplink: MX interpolation, GP/LG pooling Q | FAIL hai seed — đóng | [B14](screening-uplink-b14.md) |
 | B13 | SQ sqrt-count Q, RK/SK/JS divergence, LS smoothing | FAIL hai seed — đóng | [B13](screening-module-b13.md) |
-| CBB r50 | Core + KM16 w0 .5 + lite6 + QQ8 | **nhận** (.9078 ± .0004, 3 seed) | [proposal](proposal.md), [codec](screening-codec.md) |
+| CBB r50 | Core + KM16 w0 .5 + lite6 + QQ8 | **nhận** (.9078 ± .0004, 3 seed) | [proposal](../../archive/mobihet-pre-dt/proposal.md), [codec](screening-codec.md) |
 | Codec study / combo | codec gói Q/bootstrap; combo r20/r50 CBB vs CQ8 | lite6 + QQ8 **nhận** | [screening-codec](screening-codec.md) |
 | G1 / G2 | giảm synthetic 48/32 dòng/bước; G2 bỏ trước chạy | G1 FAIL low256/absent — đóng | [catalog đề xuất](improvement-proposals.md) |
 | b12 | liều floor 24–64, synthetic 80–128 dòng, gộp quyết định theo phiên | không PASS hai seed; gộp phiên owner đóng | [catalog đề xuất](improvement-proposals.md) |

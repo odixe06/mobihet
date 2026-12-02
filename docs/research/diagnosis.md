@@ -1,6 +1,6 @@
 # Chẩn đoán — bằng chứng còn hiệu lực (kiểm 09/11/2026)
 
-Phương pháp: [proposal](proposal.md). Nút thắt chi tiết: [bottleneck 08/11](../../archive/docs-20261113/research/bottleneck-review-20261108.md).
+Phương pháp: [proposal](../../archive/mobihet-pre-dt/proposal.md). Nút thắt chi tiết: [bottleneck 08/11](../../archive/docs-20261113/research/bottleneck-review-20261108.md).
 Phép thử đang mở: chỉ ở [catalog đề xuất](improvement-proposals.md) (ngoài generator) — generator đã đóng băng ([catalog](generators.md)).
 
 ## Những điều đã có bằng chứng

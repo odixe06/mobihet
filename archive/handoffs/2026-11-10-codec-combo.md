@@ -43,7 +43,7 @@ CBB hết budget trước r50 → partial, audit round đã commit, nối tiếp
    `pulled: 4 / 4` chạy `/home/odixe/Tools/miniconda3/envs/nckh/bin/python scripts/analyse_codec_combo50.py`.
    ✅ 21:02 waiter chạy analyser 4/4: **audit PASS cả 4; CBB PASS 2 seed, CQ8 PASS 2 seed** — bảng ở screening-codec "Kết quả combo r50".
    Watcher 6315 + waiter đã kết thúc (`DONE`, `ANALYSED`). Không job sống.
-2. ~~Khi cả 4 pull xong:~~ (xong) audit + verdict, ghi kết quả vào screening-codec, bảng Core+QQ8 vs KM lite6+QQ8 (10 metric, byte) → ✅ **owner 10/11 chốt CBB** (F1 .9078 vs CQ8 .8991), ghi ở [proposal](../../docs/research/proposal.md).
+2. ~~Khi cả 4 pull xong:~~ (xong) audit + verdict, ghi kết quả vào screening-codec, bảng Core+QQ8 vs KM lite6+QQ8 (10 metric, byte) → ✅ **owner 10/11 chốt CBB** (F1 .9078 vs CQ8 .8991), ghi ở [proposal](../mobihet-pre-dt/proposal.md).
 3. Việc kế: backlog owner (seed 41, BERT, model trộn) — **chưa được duyệt chạy**, hỏi owner trước.
 
 ## Quyền và ràng buộc hiện hành

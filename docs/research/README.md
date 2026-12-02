@@ -2,7 +2,7 @@
 
 Phương pháp chính là **[MobiHet DT](../../../experiment/docs/research/mobihet-dt.md)**. Kết quả và screening tại
 [GEN](screening-gen.md). Thiết kế ablation tại [G0/NB/NC](../../../experiment/docs/research/mobihet-ablation.md).
-Các thử nghiệm MobiHet trước DT ở [trial](../../../experiment/docs/trial/README.md).
+Các thử nghiệm MobiHet trước DT ở [archive](../../archive/mobihet-pre-dt/README.md).
 [Protocol](protocol.md) áp dụng chung cho mọi ứng viên.
 
 | câu hỏi | tài liệu chính |
@@ -12,7 +12,7 @@ Các thử nghiệm MobiHet trước DT ở [trial](../../../experiment/docs/tri
 | Cải thiện F1 / phương pháp mới: bắt đầu từ đâu, họ nào đã đóng? | [sổ tay xây dựng phương pháp](method-building-brief.md) |
 | Cơ chế X đã thử chưa, ở study nào, kết quả? | [index phương pháp đã thử](tried-methods-index.md) |
 | A1/B19 thử sửa generator theo nhầm lẫn thế nào, vì sao dừng? | [B19](screening-boundary-b19.md), [sổ tay §5](method-building-brief.md) |
-| Nền CBB/T3 từng đề xuất gì? | [Proposal lịch sử](proposal.md) |
+| Nền CBB/T3 từng đề xuất gì? | [Proposal lịch sử](../../archive/mobihet-pre-dt/proposal.md) |
 | Core được chọn ra sao, bank r50 thế nào? | [F50](results-f50.md) |
 | Lossless CDF đã chứng minh gì và bao nhiêu byte? | [L50](results-l50.md) |
 | Oracle/prior/Q/floor đã kết luận gì? | [results-y50](results-y50.md) |
@@ -38,4 +38,4 @@ Job/round/account đang chạy chỉ ở [continue](../operations/continue.md). 
 [archive 13/11](../../archive/docs-20261113/README.md) (bài rà/khảo sát 08–11/11 dẫn tới B13–B18, đã gộp vào sổ tay).
 Chuyển chỗ tài liệu không là chạy lại, sửa gate hoặc promote phương pháp.
 
-Kết quả T3 cũ, 3 seed DAGSNet: [results-t3](results-t3.md) (lịch sử). Bảng CBB/Core cũ là đối chứng lịch sử.
+Kết quả T3 cũ, 3 seed DAGSNet: [results-t3](../../archive/mobihet-pre-dt/results-t3.md) (lịch sử). Bảng CBB/Core cũ là đối chứng lịch sử.

@@ -1,6 +1,6 @@
 # GEN — bộ sinh synthetic rẻ hơn cho MobiHet (khóa 30/11/2026, trước khi chạy sim)
 
-Nền = MobiHet (L4 bỏ LA, `MOBIHET_HP`, [experiment MobiHet](../../../experiment/docs/trial/mobihet.md)). Owner 30/11: giảm compute
+Nền = MobiHet (L4 bỏ LA, `MOBIHET_HP`, [experiment MobiHet](../../../experiment/docs/archive/mobihet-pre-dt/mobihet.md)). Owner 30/11: giảm compute
 của quy trình sinh synthetic mà không đổi ranking performance ở repo experiment 5k; thử nhiều arm, DAGSNet + TabM/SAE/MLP, seed 42.
 Có thể thêm arm sinh theo lớp cần thiết, **mỗi kỹ thuật một arm** để đo riêng tác động.
 Code: `../experiment/methods/mobihet_gen.py` (knob mặc định = `mobihet_l4` bit-exact), test `../experiment/tests/test_mobihet_gen.py`,

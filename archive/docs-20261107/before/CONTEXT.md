@@ -26,7 +26,7 @@ M→X đã đóng audit. [X20](../research/results-x20.md): floor + bootstrap n�
 (p10 .717, low256 .801) nhưng lợi thu hẹp theo round; NCKD giới hạn lớp xe có xóa hại lớp vắng nhưng vẫn tốn timeDelay,
 combo full trượt gate → không realKD.
 
-[Đề xuất phương pháp](../../../docs/research/proposal.md): copula bootstrap nén + class Q trên synthetic + step floor + input-bank
+[Đề xuất phương pháp](../../mobihet-pre-dt/proposal.md): copula bootstrap nén + class Q trên synthetic + step floor + input-bank
 (~2,33 MB/xe/20 round; lõi không bank 1,02 MB). **[F50](../../../docs/research/results-f50.md) đã đóng 4 run r50, bank trượt luật cả hai seed → Core**: 50 round bank s42/s43 + core s42/s43, checkpoint mỗi round
 ([thiết kế](../research/screening-f50.md)). [Rà pipeline](../research/pipeline-review.md): ứng viên cải tiến, hướng đã loại. **[Y50](../../docs-20261109/research/screening-y50.md): oracle đã audit r50 (macro .917581, generator_worth_it); prior FAIL r20; Q/floor đang chuyển checkpoint sang tài khoản còn >3h để nối r50** 3 ứng viên Core (oracle, prior, bỏ Q/floor); job sống ở [continue](../../../docs/operations/continue.md).
 Owner03/11 chọn **Core** làm mục tiêu đề xuất; [C10](../research/results-c10.md) đủ 4/4 audit 10 round/seed42. **[L50](../../../docs/research/results-l50.md) đã hoàn tất 50 round, audit PASS**: Core lossless CDF (zlib-6 uint16) đạt macro F1 0.899129 (F2 Core 0.899160), P10 0.752754; tổng communication budget 50 round giảm còn 691.466 B/xe (−34,45%). Toàn bộ kernel L50 đã đóng.
@@ -38,10 +38,10 @@ N/O/P/Q và C/F/L/R/V/W/X đã DVC và lên cloud (05/11, [backup](../../../docs
 
 | câu hỏi | tài liệu |
 |---|---|
-| Phương pháp đề xuất, byte, thành phần nào đã chứng minh? | [proposal](../../../docs/research/proposal.md), [rà pipeline](../research/pipeline-review.md) |
+| Phương pháp đề xuất, byte, thành phần nào đã chứng minh? | [proposal](../../mobihet-pre-dt/proposal.md), [rà pipeline](../research/pipeline-review.md) |
 | Nguyên nhân đã biết, đang kiểm gì? | [diagnosis](../../../docs/research/diagnosis.md), [generator đang thử](../research/screening-standard-copula.md) |
 | Kết quả mới và giới hạn bằng chứng? | [F50](../../../docs/research/results-f50.md), [L50](../../../docs/research/results-l50.md), [C10](../research/results-c10.md), [X20](../research/results-x20.md), [W20](../research/results-w20.md), [benchmark r20](../../../docs/research/benchmark-r20-reference.md) |
-| Cơ chế code/cấu hình chung? | [method](../../../docs/research/method.md), [protocol](../../../docs/research/protocol.md) |
+| Cơ chế code/cấu hình chung? | [method](../../mobihet-pre-dt/method.md), [protocol](../../../docs/research/protocol.md) |
 | Job nào sống, bước tiếp, việc tay? | [continue](../../../docs/operations/continue.md) |
 | Chạy công cụ, Kaggle, backup/khôi phục? | [operations](../../../docs/operations/README.md), [scripts](../../../scripts/README.md), [backup](../../../docs/operations/backup.md) |
 | Dataset, model, máy, image? | [knowledge](../../../knowledge/README.md) |

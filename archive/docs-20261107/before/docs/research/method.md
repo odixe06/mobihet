@@ -1,4 +1,4 @@
-> Snapshot 07/11/2026; tài liệu hiện hành: [docs/research/method.md](../../../../../docs/research/method.md). Không đọc mặc định.
+> Snapshot 07/11/2026; tài liệu hiện hành: [docs/research/method.md](../../../../mobihet-pre-dt/method.md). Không đọc mặc định.
 
 # Cơ chế đang chẩn đoán
 
@@ -68,5 +68,5 @@ margin nâng pooled/mean/p10 nhưng vẫn hại absent/timeDelay; sqrtinputweigh
 Không serverproxyfit hoặc modeldownlink Q, không gán FedDFproxyfit cho Q; inputconsensus vẫn là adaptation FedMD ở trên.
 
 [R20/V20](../../../../docs/research/results-r20-v20.md) tách độ ồn phiên, tiếp nhận realKD với teacher cố định và validation sạch: realKD bị loại khỏi
-mặc định. Hướng hiện hành và byte theo tầng: [proposal](../../../../../docs/research/proposal.md); ô đang chạy: [W20](../../../research/screening-w20.md)
+mặc định. Hướng hiện hành và byte theo tầng: [proposal](../../../../mobihet-pre-dt/proposal.md); ô đang chạy: [W20](../../../research/screening-w20.md)
 (non-target KD theo [Decoupled KD, Zhao et al. 2022](https://arxiv.org/abs/2203.08679), step floor synthetic, bootstrap nén).

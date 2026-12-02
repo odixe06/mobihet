@@ -53,4 +53,4 @@ Nguồn, metadata notebookprivate/image pin, W&B online, quota/owneridentity ph�
 Poll exactowner/slug/version1 nền1200s qua codex-long-jobs, không modelpollwaiting. Initialhealth kiểm2×T4/compile/W&B,
 terminal thì collect+audi20round trước kết luận. ERROR được pull để giữ bằng chứng; không tự cancel healthy kernel.
 Manifest `runs/n-study/batch.json`, runtime/jobownership duy nhất ở [continue](../../../docs/operations/continue.md).
-Reference chỉ gắn phần cơ chế đã chạy tại [method](../../../docs/research/method.md); N là adaptation/ablation của dự án, không benchmark reproduce bài gốc.
+Reference chỉ gắn phần cơ chế đã chạy tại [method](../../mobihet-pre-dt/method.md); N là adaptation/ablation của dự án, không benchmark reproduce bài gốc.

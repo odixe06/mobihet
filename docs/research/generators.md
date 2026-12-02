@@ -1,6 +1,6 @@
 # Generator — catalog quyết định
 
-**Generator đóng băng = KM16 w0 .5** (owner 09/11); **10/11 owner chốt CBB = KM16 + codec lite6 + QQ8 làm phương pháp chính** ([proposal](proposal.md)). Không mở biến thể generator mới (kể cả đổi tên);
+**Generator đóng băng = KM16 w0 .5** (owner 09/11); **10/11 owner chốt CBB = KM16 + codec lite6 + QQ8 làm phương pháp chính** ([proposal](../../archive/mobihet-pre-dt/proposal.md)). Không mở biến thể generator mới (kể cả đổi tên);
 cải tiến tiếp theo ở [catalog đề xuất](improvement-proposals.md). Job đang chạy chỉ ở [continue](../operations/continue.md).
 Hồ sơ chi tiết các ứng viên đã đóng: [archive 07/11](../../archive/docs-20261107/README.md), [archive 09/11](../../archive/docs-20261109/README.md).
 

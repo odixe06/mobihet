@@ -1,6 +1,6 @@
 # FB — ngân sách dòng cố định: synthetic thay dòng thật ở xe lớn, compute ≤ 1,01× FedAvg (khóa 17/11/2026, trước push)
 
-Nền = [Lite2](screening-lite2.md) **B + U1** (bootstrap km2 B 340 663 B/xe full-scale, compute 1,365×). Yêu cầu: [task brief](../../task_brief.md) §1/§14.
+Nền = [Lite2](screening-lite2.md) **B + U1** (bootstrap km2 B 340 663 B/xe full-scale, compute 1,365×). Yêu cầu: [task brief](../../archive/mobihet-pre-dt/task_brief.md) §1/§14.
 Owner chốt 17/11: (1) cho phép nới "mỗi xe 1 epoch dòng thật/round" ở xe lớn, hoặc bỏ hẳn synthetic và dựng cơ chế distillation, thử thêm nếu cần;
 (2) compute ≤ 1,01× FedAvg là đạt (nới từ 1,000×); (3) sim DAGSNet → pilot DAGSNet + BERT; (4) push sim ngay sau preflight PASS, PASS tự lên bậc kế.
 Giả định của người viết (chưa bị owner bác): compute tính **trung bình toàn mạng**, không ép từng xe ≤ 1×.

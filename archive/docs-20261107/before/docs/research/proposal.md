@@ -1,4 +1,4 @@
-> Snapshot 07/11/2026; tài liệu hiện hành: [docs/research/proposal.md](../../../../../docs/research/proposal.md). Không đọc mặc định.
+> Snapshot 07/11/2026; tài liệu hiện hành: [docs/research/proposal.md](../../../../mobihet-pre-dt/proposal.md). Không đọc mặc định.
 
 # Phương pháp đề xuất — MobiHet cho IDS V2X băng thông thấp, mô hình khác nhau
 

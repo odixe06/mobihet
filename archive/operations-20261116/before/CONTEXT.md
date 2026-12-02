@@ -9,7 +9,7 @@ Chỉ trao thống kê cộng được/xác suất; server gộp toàn mạng; k
 ## Trạng thái kiểm16/11/2026
 
 **Phương pháp chính=T3, gọi MobiHet**: copula KM16+lite6+Q8, liều synthetic theo cỡ xe/pha lịch,
-S64→64/M64→32/L48→16 từr26,floor16. [Cơ chế](../../../docs/research/method.md), [quyết định](../../../docs/research/proposal.md).
+S64→64/M64→32/L48→16 từr26,floor16. [Cơ chế](../../mobihet-pre-dt/method.md), [quyết định](../../mobihet-pre-dt/proposal.md).
 DAGSNet đủr50 cả3seed41/42/43;BERT đủr50 cả3seed, CM+state2rankPASS.
 B20/B21 đã đóng; không nối lại từ trạng thái waiter cũ. Job hiện hành chỉ ở [continue](../../../docs/operations/continue.md).
 
@@ -30,9 +30,9 @@ Không xóa artifact, không đổi protocol/source/HP đã khóa. Chưa có vi�
 | Câu hỏi | Nguồn |
 |---|---|
 | Job nào sống, ai sở hữu, bước kế/việc tay? | [continue duy nhất](../../../docs/operations/continue.md) |
-| T3 là gì, vì sao chọn? | [method](../../../docs/research/method.md), [proposal](../../../docs/research/proposal.md), [B21](../../../docs/research/screening-dose-b21.md) |
+| T3 là gì, vì sao chọn? | [method](../../mobihet-pre-dt/method.md), [proposal](../../mobihet-pre-dt/proposal.md), [B21](../../../docs/research/screening-dose-b21.md) |
 | Muốn cải thiện phương pháp, họ nào đóng/mở? | [sổ tay](../../../docs/research/method-building-brief.md), [index đã thử](../../../docs/research/tried-methods-index.md) |
-| Brief xây lại MobiHet cho Fable 5.2, mục tiêu mới owner chốt? | [task_brief](../../../task_brief.md) |
+| Brief xây lại MobiHet cho Fable 5.2, mục tiêu mới owner chốt? | [task_brief](../../mobihet-pre-dt/task_brief.md) |
 | Generator/codec/đề xuất nào đã thử? | [generators](../../../docs/research/generators.md), [codec](../../../docs/research/screening-codec.md), [catalog](../../../docs/research/improvement-proposals.md) |
 | Dataset/model/máy và protocol chung? | [knowledge](../../../knowledge/README.md), [protocol](../../../docs/research/protocol.md) |
 | Chạy/collect/backup thế nào? | [operations](../../../docs/operations/README.md), [scripts](../../../scripts/README.md), [backup](../../../docs/operations/backup.md) |

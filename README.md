@@ -4,7 +4,7 @@ Nghiên cứu federated IDS V2X trên VeReMi NextGen v4: 5.343 xe, 16 lớp. M�
 nhánh hiện tại trao đổi thống kê gộp và bảng xác suất theo lớp, không dùng proxy neural hoặc chia sẻ mẫu local.
 Mục tiêu: cải thiện từng xe, đặc biệt xe ít mẫu/non-IID, trong giới hạn giao tiếp và hỗ trợ khác kiến trúc.
 
-Phương pháp chính là **[MobiHet DT](../experiment/docs/research/mobihet-dt.md)**. Xem [kết quả DT](docs/research/screening-gen.md) và [trial trước DT](../experiment/docs/trial/README.md).
+Phương pháp chính là **[MobiHet DT](../experiment/docs/research/mobihet-dt.md)**. Xem [kết quả DT](docs/research/screening-gen.md) và [archive trước DT](../experiment/docs/archive/mobihet-pre-dt/README.md).
 
 Bắt đầu tại [CONTEXT.md](CONTEXT.md). Mọi trạng thái job và bước tiếp chỉ ghi tại [bàn giao sống](docs/operations/continue.md).
 Dùng env conda `nckh`; [protocol](docs/research/protocol.md), [dataset/model/runtime](knowledge/README.md).

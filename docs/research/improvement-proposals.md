@@ -52,7 +52,7 @@ kênh generator coi như hết dư địa. [B19](screening-boundary-b19.md).
 N1 proxy server-side trùng P20 C8/C9/C14 (đã FAIL), không code; N2 GBDT trần centralized macro .8065 < .924 FAIL.
 [Sổ tay §5](method-building-brief.md).
 
-Nguồn trạng thái duy nhất cho đề xuất **không thuộc generator** (generator: [catalog](generators.md), đóng băng KM16 w0 .5; phương pháp chính 10/11 = CBB, [proposal](proposal.md)).
+Nguồn trạng thái duy nhất cho đề xuất **không thuộc generator** (generator: [catalog](generators.md), đóng băng KM16 w0 .5; phương pháp chính 10/11 = CBB, [proposal](../../archive/mobihet-pre-dt/proposal.md)).
 Mỗi dòng: bằng chứng → cơ chế → lợi kỳ vọng → dấu hiệu bác bỏ. Bảng cũ bên dưới giữ scope/luật09/11;
 quyền10/11 ở đầu trang thay capcompute cũ: đa kiến trúc bắt buộc, experiment chỉDAGSNet, chưa bytecap cứng.
 Không chọn HP/round qua official test. Status job: [continue](../operations/continue.md). **09/11: sim b11 xong — PH, EM5, EM8, QK, QT2 đều FAIL (mục cuối).**

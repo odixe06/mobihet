@@ -8,7 +8,7 @@ Không chạy lại study từ notification cũ.
 |---|---|
 | Train FL / recovery metadata | `run_fl.py`, `run_q20.py` |
 | Sinh notebook / import checkpoint | `gen_notebook.py`, `resume_checkpoint_cells.py` |
-| Sim foldtrain→foldval cho hướng mới | `sim_fold_val.py` (panel200xe); gate/seed mới theo [task_brief](../task_brief.md) |
+| Sim foldtrain→foldval cho hướng mới | `sim_fold_val.py` (panel200xe); gate/seed mới theo [task_brief](../archive/mobihet-pre-dt/task_brief.md) |
 | Batch sim Lite2 (quota/launch/collect/gate) | `run_sim_lite2.py`; luật ở [screening-lite2](../docs/research/screening-lite2.md) |
 | Batch sim FB (cost/quota/launch/collect/gate), estimator compute theo dòng | `run_sim_budget.py`; luật ở [screening-budget](../docs/research/screening-budget.md) |
 | Pilot full-scale Lite2 (quota/launch/collect/audit) + nối r21–50 (`… r50`) | `run_lite2_full.py`; control T3P seed 42 |

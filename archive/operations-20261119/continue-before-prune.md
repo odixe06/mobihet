@@ -137,7 +137,7 @@ Launcher `scripts/run_fb_full.py`, `../fl_veremi_bert/scripts/run_fb_pilot.py` c
   Recovery watcher `mh-lite2-r50-recover-20261117` succeeded; DONE/audit có thật, completion đã xử lý.
 - **Owner hoãn push lại Lite2 BERT r50 trên mọi account; ưu tiên FB, không giữ quota riêng cho Lite2.**
   Pilot `annhannh331/flb-lite2-bu1-s42-r20/1` đã PASS, không collect lại.
-- T3 DAGSNet/BERT đủr50/3seed, pFedES BERT đầy đủ; [comparison](../../docs/research/comparison.md).
+- T3 DAGSNet/BERT đủr50/3seed, pFedES BERT đầy đủ; [comparison](../mobihet-pre-dt/comparison.md).
 
 ## Khi watcher completion
 

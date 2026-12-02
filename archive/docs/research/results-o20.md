@@ -2,7 +2,7 @@
 
 **8/8run đã audit đủ20round.** 816file/6,189,021,370B; SHA20snapshot/run, mọi file source, scientificclosure so N và20CM→10metric/support đã đối chiếu độc lập.
 Fullaudit còn gồm finite/probe/externalhash/teacherlag/rawQ/target. Không privatebank/predictionreplay/fullcontentfingerprintdataset hoặc DPproof.
-[Thiết kế khóa](screening-o20.md), [cơ chế/reference đã thử](../../../docs/research/method.md). R0=fullQ/noReal, R1=fullQ/realgate, R2=uniform/noReal, R3=permuted/noReal.
+[Thiết kế khóa](screening-o20.md), [cơ chế/reference đã thử](../../mobihet-pre-dt/method.md). R0=fullQ/noReal, R1=fullQ/realgate, R2=uniform/noReal, R3=permuted/noReal.
 Own-test5343xe, endpoint20/cosine50, W1; Q nguồn train-only N0/N1, dùng lag1, không livefeedback từ Q_live.
 
 ## Own-test tại round20

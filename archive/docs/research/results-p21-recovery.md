@@ -106,7 +106,7 @@ Hai seed/20round, officialtest đã đọc nhiều batch: exploratory, không fr
 Benign/timeDelay featureoverlap, worldcontextshortcut và Sybilprior8.80%train→17.67%test vẫn là caveat
 ([dataset](../../../knowledge/dataset.md)); chưa tách overfit khỏi temporalshift bằng validation độc lập.
 Không rawlocalrows/features/per-rowlabels/privateweights trong FLmessages; chưa formalDP/secureaggregation hoặc mixedarchitectureproof.
-Reference gắn đúng thành phần C8/C10 tại [method](../../../docs/research/method.md): adaptationserverdistillation, hybridhardlabel là giả thuyết riêng.
+Reference gắn đúng thành phần C8/C10 tại [method](../../mobihet-pre-dt/method.md): adaptationserverdistillation, hybridhardlabel là giả thuyết riêng.
 
 Tái tạo: `python scripts/analyse_p21_recovery.py` trong envnckh; giữ nguyên báo cáo/source P20 gốc và failureP21.
 Fullprecision: `runs/p-study/analysis-p21-recovery/{analysis.json,metrics-all-rounds.csv,verification.json}`.

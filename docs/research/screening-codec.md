@@ -216,4 +216,4 @@ bootstrap unicast 1,15 MB, 265 B/round (13,3 KB/50 round không tính bootstrap)
 | CQ8 = Core+QQ8 | .9095 | .8986 | .9019 | .8991 | .9054 | .7546 | .8427 | .7061 | .3408 | .8410 | 259 | 12,9 KB | ≈1,00 MB |
 
 CBB hơn CQ8 +.0087 F1 macro (hạng 3 sau APFed .9119, CANPerFL .9088 — sát hạng 2), đổi +0,15 MB bootstrap, +6 B/round; benign ≈ nhau.
-Cả hai không tính bootstrap đều ≪ pFedES 0,14 MB / TinyProto 0,17 MB. **Owner 10/11 chốt CBB làm phương pháp chính** ([proposal](proposal.md)).
+Cả hai không tính bootstrap đều ≪ pFedES 0,14 MB / TinyProto 0,17 MB. **Owner 10/11 chốt CBB làm phương pháp chính** ([proposal](../../archive/mobihet-pre-dt/proposal.md)).

@@ -2,7 +2,7 @@
 
 Đọc sau [CONTEXT](CONTEXT.md); job sống ở [continue](docs/operations/continue.md), vận hành ở
 [operations lessons](docs/operations/lessons.md). Bản đầy đủ theo batch đã lưu [snapshot](archive/docs-20261107/before/LESSONS.md);
-không nạp lịch sử đó đầu phiên. Quyết định hiện hành ở [proposal](docs/research/proposal.md).
+không nạp lịch sử đó đầu phiên. Phương pháp hiện hành ở [MobiHet DT](../experiment/docs/research/mobihet-dt.md).
 
 ## Dữ liệu và đánh giá
 

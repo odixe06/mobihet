@@ -1,7 +1,7 @@
 # Rà module CBB — 10/11/2026
 
 Rà code/tài liệu/artifact có sẵn; kết quả mới theo [b13](../../../docs/research/screening-module-b13.md). Không mở `archive/`.
-Nền = DAGSNet W1, KM16 w0 .5 + lite6 + QQ8 ([proposal](../../../docs/research/proposal.md)).
+Nền = DAGSNet W1, KM16 w0 .5 + lite6 + QQ8 ([proposal](../../mobihet-pre-dt/proposal.md)).
 Owner trong phiên mới: cho đổi module và tăng compute; phương pháp phải dùng được với nhiều kiến trúc,
 nhưng thí nghiệm đợt này chỉ DAGSNet; performance trước, báo communication/cost frontier, chưa có byte cap cứng.
 Không đưa MLP/RFF classifier hoặc model phụ khác vào thí nghiệm. Nhận định về gain dưới đây là giả thuyết.
@@ -36,7 +36,7 @@ Không đưa MLP/RFF classifier hoặc model phụ khác vào thí nghiệm. Nh�
 | hard CE + NCKD synthetic | W4/W5 vs Q0/Q1: timeDelay recall +.0604/+.0612, precision −.0895/−.0842; mean F1 xe 64–256 dòng −.00118/−.00117 | đã thử, tradeoff; không gọi NCKD mới; bảng này không suy macro endpoint từ cohort mean |
 | Q theo vùng input | bucket8 K10 và KM-cluster QK b11; QK ≈0 cả hai seed | họ đã đóng; thêm bucket không là thông tin mới |
 | Q mềm, Q từ synthetic | QT2 b11 −.0041/−.0042 macro; QS hại suddenConstantSpeed | không mở lại qua đổi tên temperature/consensus |
-| realKD, bank, EMA, prior | có kết quả trong [proposal](../../../docs/research/proposal.md), [F50](../../../docs/research/results-f50.md), [catalog](../../../docs/research/improvement-proposals.md) | không cộng các gain riêng; bank r20 không giữ tới r50 |
+| realKD, bank, EMA, prior | có kết quả trong [proposal](../../mobihet-pre-dt/proposal.md), [F50](../../../docs/research/results-f50.md), [catalog](../../../docs/research/improvement-proposals.md) | không cộng các gain riêng; bank r20 không giữ tới r50 |
 | BNsplit/projection/proxy cũ | [diagnosis](../../../docs/research/diagnosis.md) ghi đóng, không mở archive để suy diễn thêm | BN chung hiện tại là sự thật code, chưa chứng minh nguyên nhân; không gọi BNsplit chưa thử |
 
 Nguồn số M20: [analysis](../../../evidence/m20-summary/analysis.json), mục `effects` và `arms.M4…M11.final`;

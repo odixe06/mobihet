@@ -1,6 +1,6 @@
 # Đo compute chung — useful vs executed (18/11/2026)
 
-Owner 18/11: đo compute **cùng một cách cho MobiHet và mọi baseline**, làm song song với FB-L. Hợp đồng đo gốc: [task brief](../../task_brief.md) §8.
+Owner 18/11: đo compute **cùng một cách cho MobiHet và mọi baseline**, làm song song với FB-L. Hợp đồng đo gốc: [task brief](../../archive/mobihet-pre-dt/task_brief.md) §8.
 
 ## Hai thước, cùng đơn vị
 

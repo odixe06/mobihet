@@ -88,5 +88,5 @@ Workercodex-long-jobs poll1200s, không modelpollwaiting; startup W&B/logs → t
 `audit_o20.py` giữ fullsource/CM/finite/probe/lag checks M/N, thêm rawQ/target từng snapshot vs frozeninput,
 giữ Q_live tách khỏi Q_used và báo cảhai cách tính byte. COMPLETE/exit0 không thay audit đủ8×20round.
 ERROR vẫn collect terminal để giữ bằng chứng, không cancel kernel khỏe hoặc launchtrùng khi push chưa rõ.
-Manifest/runtime/ownership ở [continue](../../../docs/operations/continue.md). Reference FD/KD vẫn như [method](../../../docs/research/method.md),
+Manifest/runtime/ownership ở [continue](../../../docs/operations/continue.md). Reference FD/KD vẫn như [method](../../mobihet-pre-dt/method.md),
 replay/hoán vị là chẩn đoán dự án, không thêm paper chưa triển khai hoặc gọi reproduce phương pháp gốc.

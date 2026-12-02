@@ -27,7 +27,7 @@ Nguồn local: `~/Cloud/OneDrive/NCKH/mobihet_ref/`; bài arXiv tải ngày 29/1
 
 ## Nguồn tham khảo (không là trạng thái triển khai)
 
-Nguồn để trích dẫn về sau, không phải bằng chứng utility trên VeReMi; cơ chế đã chạy ghi ở [method](../docs/research/method.md).
+Nguồn để trích dẫn về sau, không phải bằng chứng utility trên VeReMi; cơ chế đã chạy ghi ở [method](../archive/mobihet-pre-dt/method.md).
 "Tóm tắt" = mới đọc abstract/tóm tắt tìm kiếm, phải đọc toàn văn trước khi trích chi tiết.
 
 | bài | liên quan | mức đã đọc | nguồn |

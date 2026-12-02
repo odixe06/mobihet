@@ -3,7 +3,7 @@
 # Chẩn đoán — nguyên nhân đã biết và phép thử tiếp (03/11/2026, sau X20)
 
 Mục tiêu: own-test từng xe, nâng xe ít mẫu/non-IID, băng thông thấp, schema dùng được cho mô hình khác nhau.
-Hướng phương pháp: [proposal](../../../../../docs/research/proposal.md). Số đo: [X20](../../../research/results-x20.md), [W20](../../../research/results-w20.md), [R20/V20](../../../../docs/research/results-r20-v20.md), [Q20](../../../../docs/research/results-q20.md), [P20](../../../../docs/research/results-p20.md).
+Hướng phương pháp: [proposal](../../../../mobihet-pre-dt/proposal.md). Số đo: [X20](../../../research/results-x20.md), [W20](../../../research/results-w20.md), [R20/V20](../../../../docs/research/results-r20-v20.md), [Q20](../../../../docs/research/results-q20.md), [P20](../../../../docs/research/results-p20.md).
 Lịch sử M/N/O/P chi tiết đã archive; bài học còn hiệu lực ở [LESSONS](../../../../../LESSONS.md).
 
 ## Nguyên nhân đã xác lập

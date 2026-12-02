@@ -2,8 +2,8 @@
 
 Owner chọn T3 ngày15/11/2026; trên bảng so sánh gọi **MobiHet**. T3 giữ nền CBB
 (copula KM16 + codec lite6 + Q8), đổi liều synthetic theo cỡ xe và pha lịch.
-[Protocol](protocol.md) giữ nguyên; [thiết kế và gate B21](screening-dose-b21.md) là hồ sơ lựa chọn,
-[proposal](proposal.md) ghi quyết định, kết quả hiện hành theo [bàn giao](../operations/continue.md).
+[Protocol](../../docs/research/protocol.md) giữ nguyên; [thiết kế và gate B21](../../docs/research/screening-dose-b21.md) là hồ sơ lựa chọn,
+[proposal](proposal.md) ghi quyết định, kết quả hiện hành theo [bàn giao](../../docs/operations/continue.md).
 
 ## Bootstrap một lần
 

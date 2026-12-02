@@ -5,10 +5,10 @@ Snapshot mốc trước reboot: [handoff16/11](../../../../handoffs/2026-11-16-b
 
 ## Đã xong
 
-- Phiên tổng hợp16/11: đã tạo [task_brief cho Fable5.2](../../../../../task_brief.md), đọc thêm repoBERT/datasetfeatures. Owner chốt seed42, đơnmodel DAGSNet/BERT, sim→pilot→full; performance/communication xếp riêng top5, Macro-F1 cách bestbaseline≤.015, compute giảm tối đa. Chưa launch phương pháp mới.
+- Phiên tổng hợp16/11: đã tạo [task_brief cho Fable5.2](../../../../mobihet-pre-dt/task_brief.md), đọc thêm repoBERT/datasetfeatures. Owner chốt seed42, đơnmodel DAGSNet/BERT, sim→pilot→full; performance/communication xếp riêng top5, Macro-F1 cách bestbaseline≤.015, compute giảm tối đa. Chưa launch phương pháp mới.
 
-- **MobiHet=T3**: copulaKM16+lite6+Q8, liềuS64→64/M64→32/L48→16 từr26,floor16. [Method](../../../../../docs/research/method.md), [proposal](../../../../../docs/research/proposal.md).
-- DAGSNet vàBERTT3 đều đủr50 cả3seed41/42/43, auditCM/statePASS_BOUNDED. [T3DAGSNet](../../../../../docs/research/results-t3.md), [8bảng hai model](../../../../../docs/research/comparison.md), [JSON](../../../../../docs/research/comparison.json).
+- **MobiHet=T3**: copulaKM16+lite6+Q8, liềuS64→64/M64→32/L48→16 từr26,floor16. [Method](../../../../mobihet-pre-dt/method.md), [proposal](../../../../mobihet-pre-dt/proposal.md).
+- DAGSNet vàBERTT3 đều đủr50 cả3seed41/42/43, auditCM/statePASS_BOUNDED. [T3DAGSNet](../../../../mobihet-pre-dt/results-t3.md), [8bảng hai model](../../../../mobihet-pre-dt/comparison.md), [JSON](../../../../mobihet-pre-dt/comparison.json).
 - Inventory24/24exactkernel B20/B21/T341COMPLETE, đủartifact/config; artifactauditPASS. T4P utilityFAIL giữ nguyên.
 - NotionProposal2 `40d730cee68d80f0a49ad050377772d2` đãreplace/readback đúngT3,8bảng/ranking/bold, giữchildMininote; [receipt](../../../../../docs/operations/notion-20261116.json). pFedES tạmẩn theoowner tới khi3seed đủendpoint.
 - Trước reboot:DVC10manifest mới/438objects push-j16/status-c in sync; Gitmainpush/bundleverifyPASS. [Backup](../../../../../docs/operations/backup.md) giữtarget/hash/remote. Linkactivehai repoPASS,T3compute12PASS; testBERT fixtures9PASS/1SKIP và35testkhácPASStrướcđó.

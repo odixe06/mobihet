@@ -30,7 +30,7 @@ Lịch sử: [snapshot](../../archive/operations-20261116/before/docs/operations
 - T3 DAGSNet/BERT đủr50/3seed; [comparison](../research/comparison.md).
 - pFedES41BERT đãpull/audit đủr50; thêm lại mọi bảng/Notion, readbackPASS. [Bàn giao BERT](../../../fl_veremi_bert/docs/operations/continue.md)
   giữexactkernel/job/receipt; completion đã xử lý, không collector/launcher mới.
-- [Task brief Fable5.2](../../task_brief.md) đã cập nhật đủbaseline; T3BERTcommunication hạng6 khi cópFedES.
+- [Task brief Fable5.2](../mobihet-pre-dt/task_brief.md) đã cập nhật đủbaseline; T3BERTcommunication hạng6 khi cópFedES.
   Owner chốt seed42, đơnmodelDAGSNet/BERT, sim→pilot→full, performance/communication/computetop5; riêng compute bằng FedAvg là đạt, không cần thấp hơn, Macro-F1 cáchbestbaseline≤.015, compute đích1×FedAvg (chốt mới17/11).
   Thắng nhóm trao thông tin khác là mục tiêu, không cổng thắng từng baseline. Brief đã bổ sung seed42/full roster, cost fairness, thiếu evidence (§13–15).
   Gate Lite2≤1,37× giữ nguyên theo thí nghiệm cũ; PASS không đồng nghĩa đạt đích mới.
@@ -40,7 +40,7 @@ Lịch sử: [snapshot](../../archive/operations-20261116/before/docs/operations
 
 ## Bước tiếp
 
-1. Task hiện tại = Lite2 theo [brief](../../task_brief.md) §1/§10; launch chỉ trong thang đã duyệt. Archive chỉ đọc khi cần evidence cụ thể.
+1. Task hiện tại = Lite2 theo [brief](../mobihet-pre-dt/task_brief.md) §1/§10; launch chỉ trong thang đã duyệt. Archive chỉ đọc khi cần evidence cụ thể.
    Owner chốt đích 16/11 (seed42): tổng byte ≤ 0,40 MB/xe/50r; compute ≤ 1,37× FedAvg; Macro-F1 r50 DAGSNet > .8998, BERT ≥ .8951
    (−.015 và top5); mở lại knob chi phí cũ như adaptation mới, control ghép cặp, gate mới khóa trước push (verdict cũ giữ nguyên).
    Probe byte local không train: `runs/lite-byte-probe/` (CDF/hist 64 bin, K 6–16, Cholesky 5/6-bit, ngưỡng ô moment bậc hai).

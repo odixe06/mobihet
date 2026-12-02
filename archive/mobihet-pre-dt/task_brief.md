@@ -39,10 +39,10 @@ Không suy quyền launch, sửa protocol, push hoặc dừng run đang thuộc 
 tổng byte ≤ 0,40 MB/xe/50r; compute ≤ 1,37× FedAvg; Macro-F1 **DAGSNet > .8998**, **BERT ≥ .8951**.
 Knob chi phí cũ được mở lại như adaptation mới với control ghép cặp và gate mới khóa trước push; verdict cũ giữ nguyên.
 Lịch sử: owner đã duyệt arm + gate Lite2 theo thang sim → pilot → full. Giữ nguyên verdict theo gate đã khóa; không đổi ngưỡng giữa run. PASS Lite2 không đồng nghĩa đạt mục tiêu compute mới.
-Thiết kế, arm, luật khóa và kết quả: [screening-lite2](docs/research/screening-lite2.md); tóm tắt ở §10; job sống ở [continue](docs/operations/continue.md).
+Thiết kế, arm, luật khóa và kết quả: [screening-lite2](../../docs/research/screening-lite2.md); tóm tắt ở §10; job sống ở [continue](../../docs/operations/continue.md).
 
 **Chốt sau cùng trong Claude session `810671d5-dff9-4284-b80d-28eb447cf9b9` (17/11, khôi phục sau interrupt 11:21):**
-owner duyệt [FB — Fixed-row-budget](docs/research/screening-budget.md), 8 sim DAGSNet seed42 sau preflight PASS,
+owner duyệt [FB — Fixed-row-budget](../../docs/research/screening-budget.md), 8 sim DAGSNet seed42 sau preflight PASS,
 PASS tự lên pilot DAGSNet + BERT; compute ≤1,01×, cho phép thay một phần dòng thật xe lớn bằng synthetic.
 FB không viết tắt FeatureBERT. Owner xác nhận lại batch khi tiếp tục phiên Codex.
 Hoãn push lại Lite2 BERT r50; ưu tiên FB, không giữ quota riêng cho Lite2.
@@ -62,9 +62,9 @@ Workspace gốc `/home/odixe/project/`:
 Thứ tự tin cậy: quyết định owner mới → executed source/config + audited artifact → results/method/protocol
 hiện hành → catalog lịch sử → snapshot archive. Không lấy một câu "đang chạy" trong design cũ làm trạng thái hôm nay.
 
-Điểm vào: [CONTEXT](CONTEXT.md), [LESSONS kỹ thuật](LESSONS.md),
-[LESSONS vận hành](docs/operations/lessons.md), [bàn giao sống](docs/operations/continue.md).
-Nguồn so sánh: [comparison.md](docs/research/comparison.md), [comparison.json](docs/research/comparison.json),
+Điểm vào: [CONTEXT](../../CONTEXT.md), [LESSONS kỹ thuật](../../LESSONS.md),
+[LESSONS vận hành](../../docs/operations/lessons.md), [bàn giao sống](../../docs/operations/continue.md).
+Nguồn so sánh: [comparison.md](comparison.md), [comparison.json](comparison.json),
 [builder BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/scripts/build_project_comparison.py).
 JSON chứa `evidence` theo seed/view/source, `performance`, `communication`, `client_compute`, `server_compute`.
 
@@ -75,10 +75,10 @@ T3/baseline dùng source riêng của run. File worker/phiên khác đang ghi gi
 
 ## 3. Dataset: thông tin cần cho thiết kế cơ chế
 
-Nguồn: [dataset canonical](knowledge/dataset.md), [input order](knowledge/input_order.json),
-[label mapping](knowledge/label_mapping.json), [dataset builder context](../mobihet-features/CONTEXT.md),
-[feature processing v4](../mobihet-features/docs/research/feature-processing-v4.md),
-[README bản scaled](../mobihet-features/data/v4-scaled/README.md).
+Nguồn: [dataset canonical](../../knowledge/dataset.md), [input order](../../knowledge/input_order.json),
+[label mapping](../../knowledge/label_mapping.json), [dataset builder context](../../../mobihet-features/CONTEXT.md),
+[feature processing v4](../../../mobihet-features/docs/research/feature-processing-v4.md),
+[README bản scaled](../../../mobihet-features/data/v4-scaled/README.md).
 
 - Kaggle: `odixe0502/veremi-nextgen-v4-scaled-per-vehicle`.
 - **5.343 client = xe nhận**, khóa `scenario × run × receiver_id`; 4 scenario, 8 run. Partition tự nhiên, **không Dirichlet**.
@@ -120,15 +120,15 @@ Các caveat ảnh hưởng reasoning:
    Metadata đó chỉ dùng diagnostic theo hợp đồng, không tự đưa vào model.
 8. Scaled cờ NaN/quan hệ vật lý không thể đọc như raw values. Nội suy cùng nhãn chưa chắc giữ manifold.
 
-Code dataset: [build.py](../mobihet-features/src/v2/build.py), [features.py](../mobihet-features/src/v2/features.py),
-[ego.py](../mobihet-features/src/v2/ego.py), [map.py](../mobihet-features/src/v2/map.py),
-[p4.py](../mobihet-features/src/v2/p4.py), [scale.py](../mobihet-features/src/v2/scale.py).
+Code dataset: [build.py](../../../mobihet-features/src/v2/build.py), [features.py](../../../mobihet-features/src/v2/features.py),
+[ego.py](../../../mobihet-features/src/v2/ego.py), [map.py](../../../mobihet-features/src/v2/map.py),
+[p4.py](../../../mobihet-features/src/v2/p4.py), [scale.py](../../../mobihet-features/src/v2/scale.py).
 Số dataset lấy từ hồ sơ canonical/audit support; phiên này không scan lại toàn bộ parquet hoặc xác minh full-content hash.
 
 ## 4. Model và protocol công bằng
 
-Nguồn: [protocol DAGSNet](docs/research/protocol.md), [protocol BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/protocol.md),
-[DAGSNet](knowledge/dagsnet.md), [FeatureBERT](https://github.com/odixe06/fl_veremi_bert/blob/main/knowledge/bert.md),
+Nguồn: [protocol DAGSNet](../../docs/research/protocol.md), [protocol BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/protocol.md),
+[DAGSNet](../../knowledge/dagsnet.md), [FeatureBERT](https://github.com/odixe06/fl_veremi_bert/blob/main/knowledge/bert.md),
 [BERT parity](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/v2-parity.md).
 
 | Chung | Cấu hình khóa |
@@ -163,8 +163,8 @@ không bỏ lớp yếu khỏi Macro-F1 hoặc chọn view tốt nhất sau khi 
 
 ## 5. MobiHet hiện tại = T3, cơ chế chính xác
 
-Nguồn: [method](docs/research/method.md), [proposal](docs/research/proposal.md),
-[T3 results](docs/research/results-t3.md), [B21](docs/research/screening-dose-b21.md).
+Nguồn: [method](method.md), [proposal](proposal.md),
+[T3 results](results-t3.md), [B21](../../docs/research/screening-dose-b21.md).
 **Core, KM50, CBB, T3 là các phiên bản khác nhau; không tráo số.**
 
 Bootstrap một lần trên train+val local:
@@ -201,9 +201,9 @@ QQ8 lượng tử8bit, uplink chỉ lớp hiện diện; downlink bảng chung16
 Q[y] là teacher **theo true class**, không là classifier điều kiện theo x.
 Private model và BN giữ tại xe. Cơ chế schema độc lập kiến trúc; DAGSNet/BERT đã chạy **riêng**, chưa full-scale mixed.
 
-Code: [mobihet_compute.py](methods/mobihet_compute.py) → [mobihet_refine.py](methods/mobihet_refine.py)
-→ [mobihet_sim.py](methods/mobihet_sim.py), [mobihet_wstudy.py](methods/mobihet_wstudy.py),
-[mobihet.py](methods/mobihet.py), [core/local.py](core/local.py).
+Code: [mobihet_compute.py](../../methods/mobihet_compute.py) → [mobihet_refine.py](../../methods/mobihet_refine.py)
+→ [mobihet_sim.py](../../methods/mobihet_sim.py), [mobihet_wstudy.py](../../methods/mobihet_wstudy.py),
+[mobihet.py](../../methods/mobihet.py), [core/local.py](../../core/local.py).
 HP T3: `synth_tier_min=[4096,16384]`, `synth_tier_rows=[[64,64],[64,32],[48,16]]`,
 `synth_late_from=25`, `synth_step_floor=16`, `q_bits=8`, KM16/lite6.
 
@@ -215,7 +215,7 @@ Không mặc định có public real data/teacher pretrained. Nới hợp đồn
 ## 6. Kết quả hiện tại, baseline và ngưỡng mới
 
 Các số dưới là bản r50 đã audit3seed41/42/43, đã bổ sung pFedES cuối16/11.
-[Comparison canonical](docs/research/comparison.md) giữ bảng đầy đủ và nguồn cập nhật.
+[Comparison canonical](comparison.md) giữ bảng đầy đủ và nguồn cập nhật.
 
 | Method / kênh trao đổi | Macro DAGSNet | Macro BERT | MB/xe/50r DAGSNet | MB/xe/50r BERT |
 |---|---:|---:|---:|---:|
@@ -283,7 +283,7 @@ Scaler dataset là preprocessing chung; nếu tính end-to-end preprocessing ph�
 | LwFedNIDS, model tỉa | 1.288 | 5.880 |
 
 T3 ≈**1.652× FedAvg** ở mỗi model; thấp hơn APFed nhưng cao hơn prototype methods.
-Nguồn: [comparison](docs/research/comparison.md), [cost BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/cost.md),
+Nguồn: [comparison](comparison.md), [cost BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/cost.md),
 [cost.py BERT](https://github.com/odixe06/fl_veremi_bert/blob/main/scripts/cost.py), `../fl_dagsnet_veremi_v2/scripts/cost.py`.
 Baseline đo round2 toyCPU bằng FlopCounterMode, gồm matmul/conv/bmm/SDPA, không đếm đầy đủ
 elementwise/optimizer/codec/eval/bootstrap. PerFed-SKD compute hiện chuẩn hóa theo dòng xe được chọn;
@@ -303,8 +303,8 @@ warmup/steady-state và peak memory; ưu tiên một harness đo chung.
 
 ## 8. Nút thắt khoa học và bài học không nên lặp
 
-Nguồn: [method-building brief](docs/research/method-building-brief.md), [diagnosis](docs/research/diagnosis.md),
-[LESSONS](LESSONS.md). Các chẩn đoán sau chủ yếu **CBB/KM50 DAGSNet**, chưa tự chuyển sang T3 BERT.
+Nguồn: [method-building brief](../../docs/research/method-building-brief.md), [diagnosis](../../docs/research/diagnosis.md),
+[LESSONS](../../LESSONS.md). Các chẩn đoán sau chủ yếu **CBB/KM50 DAGSNet**, chưa tự chuyển sang T3 BERT.
 
 - CBB r50 thiếu hụt Macro-F1: TD44%, benign11%, class11 10%, class7 9%.
   TD F1 khoảng.351; centralized DAGSNet TD khoảng.616, macro toàn cục.9593.
@@ -324,52 +324,52 @@ Nguồn: [method-building brief](docs/research/method-building-brief.md), [diagn
 
 ## 9. Những gì đã thử: tra theo cơ chế, không theo tên mới
 
-Index chính: [tried-methods-index](docs/research/tried-methods-index.md),
-[generator catalog](docs/research/generators.md), [improvement catalog](docs/research/improvement-proposals.md).
+Index chính: [tried-methods-index](../../docs/research/tried-methods-index.md),
+[generator catalog](../../docs/research/generators.md), [improvement catalog](../../docs/research/improvement-proposals.md).
 **FAIL dưới đây là verdict theo gate/control/recipe lúc đó**, không định lý mọi biến thể cùng họ vô ích.
 Mục tiêu mới cho phép trade-off rộng hơn; không sửa ngược verdict cũ. Muốn xem lại adaptation cũ cần
 chỉ ra lý do mục tiêu/cơ chế/cost thay đổi, evidence mới và gate mới trước run; không tự restart nhánh đã đóng.
 
 | Study | Cơ chế / kết quả cần nhớ | Nguồn |
 |---|---|---|
-| b1–b8 | Bỏ synthetic ở xe đủ dòng hại đơn điệu; tăng hệ sốsynthetic hại; KM16 ra đời. Sim mixed W1/W0.25 không sụp, chưa mixed DAGSNet/BERT full | [sim fold val](docs/research/screening-sim-foldval.md) |
-| KM50 | KM16 w0.5 int8 tăng macro +.0085/+.0086 vs Core r50; benign giảm khoảng.0015, owner nhận | [KM50](docs/research/screening-km50.md) |
-| b9/b10 | K32/K8/K24, EM1/2, whitening, pop/partial stats, temp/share/gap-fill/Q từsynthetic, covariance variants FAIL utility; LL tăng chưa dự báo gain | [KM-lite](docs/research/screening-km-lite.md) |
-| Codec/combo | Lite6+QQ8 nhận đếnr50; QQ4 FAIL xe nhỏ. Bỏ Lloyd riêng PASS chưa bảo đảm combo: LY0+QQ8 FAIL benign | [codec](docs/research/screening-codec.md) |
-| b11 | EMA beta.5/.8, prior inference, Q theo KMregion, softenQ đều FAIL; Qregion cũng có tiền thân K10 bucket8 | [catalog](docs/research/improvement-proposals.md) |
-| b12 | Floor24–64, synthetic80–128 tăng compute mà gain nhỏ; gộp session có gain≈+.002 nhưng guard/policy loại | [catalog](docs/research/improvement-proposals.md) |
-| G1 | Cắt đều48/32synthetic từr1: full pilot FAIL, low256−.012/−.030; không đồng nghĩa T3 cắt theo cohort FAIL | [catalog](docs/research/improvement-proposals.md) |
-| B13 | Sqrt-countQ, reverse/symmetricKL,4JS, realCEsmoothing.05: 5arm FAIL2seed. Có biến thể đổi benign lấyTD; JS gain<.001 | [B13](docs/research/screening-module-b13.md) |
-| B14 | Same-class interpolation.5 macro−.0158; geometric/meanlogQ thêm byte không gain≥.002. Teacher rất sắc vẫn FAIL | [B14](docs/research/screening-uplink-b14.md) |
-| B15 | SAMrho.05 gain+.00053/+.00120, elapsed+58%, p10/TD giảm; generic optimizer gain không chứng minh FL tốt hơn | [B15](docs/research/screening-sam-b15.md) |
-| B16 | KL-of-classmean prediction, half-dose: MK−.001855/−.000390; HK≈0/+.000365, không qua gain gate | [B16](docs/research/screening-mean-b16.md) |
-| B17 | Prior-coordinate, realNCKD trên CBB: prior−.000658/+.000192, NR−.000164/+.001630, FAIL gain2seed | [B17](docs/research/screening-macro-b17.md) |
-| B18 | Shadow/out-of-fit teacher matched controls: H−C−.001066/−.001132; benign↑, TD−.047/−.038. Train≈1.92×, bootstrap≈2.38MB | [B18](docs/research/screening-source-b18.md) |
-| A1 | Generator posterior soft labels: chỉ.86%synthetic non-onehot; BayesTDrecall.36<.42; FAIL local, chưatrain | [sổ tay §5](docs/research/method-building-brief.md) |
-| B19/A2' | Thêm mixture ở vùng generator nhầm; Bayesmacro+.003<gate+.010, TD giảm; FAIL diagnostic local | [B19](docs/research/screening-boundary-b19.md) |
-| N1 | Server proxy DAGSNet trên synthetic trùng P20; proxy≈.79, student≈.856 ở recipe cũ; chưa có cơ chế mới đểlaunch | [sổ tay §5](docs/research/method-building-brief.md) |
-| N2 | Centralized HGB trên sim làm trần cấu hình GBDT liên kết: macro.8065<.924; dense hist byte rất lớn; FAIL local, không mọiGBDT | [sổ tay §5](docs/research/method-building-brief.md) |
-| B20 SH/SM/SD | SHhead-only macro−.016, absent−.21/−.25: backbone cần tri thức synthetic. SMfull16+head48 r50≈.9057/.9058,4.65×F. SD64→32 từr26 r50≈.9072/.9081,5.32×F | [B20](docs/research/screening-compute-b20.md), [gate addendum](docs/research/screening-compute-b20-addendum.md) |
-| B21 | T1/T3/T4F r50PASS2seed, T3chi phíthấpnhất trongarmPASS→đượcchọn. T4pilotFAIL; T5simFAIL. T4Ffloor48 tăngp10+.012/.013 nhưng compute/time tăng | [B21](docs/research/screening-dose-b21.md) |
-| F50/L50 | Input-bank lợi r20 mất r50; giữ streaming/Core, CDF lossless | [F50](docs/research/results-f50.md), [L50](docs/research/results-l50.md) |
-| Y50 | Oracle; bỏQ/bỏfloor; prior gain Core chưa sangCBB. Q/floor needed ởr50 | [Y50](docs/research/results-y50.md) |
-| Generator khác | PairIPF, forest+Gaussian, marginal transport/copula, standardlatent, forest+quantile: local hoặc pilotFAIL | [catalog](docs/research/generators.md) |
+| b1–b8 | Bỏ synthetic ở xe đủ dòng hại đơn điệu; tăng hệ sốsynthetic hại; KM16 ra đời. Sim mixed W1/W0.25 không sụp, chưa mixed DAGSNet/BERT full | [sim fold val](../../docs/research/screening-sim-foldval.md) |
+| KM50 | KM16 w0.5 int8 tăng macro +.0085/+.0086 vs Core r50; benign giảm khoảng.0015, owner nhận | [KM50](../../docs/research/screening-km50.md) |
+| b9/b10 | K32/K8/K24, EM1/2, whitening, pop/partial stats, temp/share/gap-fill/Q từsynthetic, covariance variants FAIL utility; LL tăng chưa dự báo gain | [KM-lite](../../docs/research/screening-km-lite.md) |
+| Codec/combo | Lite6+QQ8 nhận đếnr50; QQ4 FAIL xe nhỏ. Bỏ Lloyd riêng PASS chưa bảo đảm combo: LY0+QQ8 FAIL benign | [codec](../../docs/research/screening-codec.md) |
+| b11 | EMA beta.5/.8, prior inference, Q theo KMregion, softenQ đều FAIL; Qregion cũng có tiền thân K10 bucket8 | [catalog](../../docs/research/improvement-proposals.md) |
+| b12 | Floor24–64, synthetic80–128 tăng compute mà gain nhỏ; gộp session có gain≈+.002 nhưng guard/policy loại | [catalog](../../docs/research/improvement-proposals.md) |
+| G1 | Cắt đều48/32synthetic từr1: full pilot FAIL, low256−.012/−.030; không đồng nghĩa T3 cắt theo cohort FAIL | [catalog](../../docs/research/improvement-proposals.md) |
+| B13 | Sqrt-countQ, reverse/symmetricKL,4JS, realCEsmoothing.05: 5arm FAIL2seed. Có biến thể đổi benign lấyTD; JS gain<.001 | [B13](../../docs/research/screening-module-b13.md) |
+| B14 | Same-class interpolation.5 macro−.0158; geometric/meanlogQ thêm byte không gain≥.002. Teacher rất sắc vẫn FAIL | [B14](../../docs/research/screening-uplink-b14.md) |
+| B15 | SAMrho.05 gain+.00053/+.00120, elapsed+58%, p10/TD giảm; generic optimizer gain không chứng minh FL tốt hơn | [B15](../../docs/research/screening-sam-b15.md) |
+| B16 | KL-of-classmean prediction, half-dose: MK−.001855/−.000390; HK≈0/+.000365, không qua gain gate | [B16](../../docs/research/screening-mean-b16.md) |
+| B17 | Prior-coordinate, realNCKD trên CBB: prior−.000658/+.000192, NR−.000164/+.001630, FAIL gain2seed | [B17](../../docs/research/screening-macro-b17.md) |
+| B18 | Shadow/out-of-fit teacher matched controls: H−C−.001066/−.001132; benign↑, TD−.047/−.038. Train≈1.92×, bootstrap≈2.38MB | [B18](../../docs/research/screening-source-b18.md) |
+| A1 | Generator posterior soft labels: chỉ.86%synthetic non-onehot; BayesTDrecall.36<.42; FAIL local, chưatrain | [sổ tay §5](../../docs/research/method-building-brief.md) |
+| B19/A2' | Thêm mixture ở vùng generator nhầm; Bayesmacro+.003<gate+.010, TD giảm; FAIL diagnostic local | [B19](../../docs/research/screening-boundary-b19.md) |
+| N1 | Server proxy DAGSNet trên synthetic trùng P20; proxy≈.79, student≈.856 ở recipe cũ; chưa có cơ chế mới đểlaunch | [sổ tay §5](../../docs/research/method-building-brief.md) |
+| N2 | Centralized HGB trên sim làm trần cấu hình GBDT liên kết: macro.8065<.924; dense hist byte rất lớn; FAIL local, không mọiGBDT | [sổ tay §5](../../docs/research/method-building-brief.md) |
+| B20 SH/SM/SD | SHhead-only macro−.016, absent−.21/−.25: backbone cần tri thức synthetic. SMfull16+head48 r50≈.9057/.9058,4.65×F. SD64→32 từr26 r50≈.9072/.9081,5.32×F | [B20](../../docs/research/screening-compute-b20.md), [gate addendum](../../docs/research/screening-compute-b20-addendum.md) |
+| B21 | T1/T3/T4F r50PASS2seed, T3chi phíthấpnhất trongarmPASS→đượcchọn. T4pilotFAIL; T5simFAIL. T4Ffloor48 tăngp10+.012/.013 nhưng compute/time tăng | [B21](../../docs/research/screening-dose-b21.md) |
+| F50/L50 | Input-bank lợi r20 mất r50; giữ streaming/Core, CDF lossless | [F50](../../docs/research/results-f50.md), [L50](../../docs/research/results-l50.md) |
+| Y50 | Oracle; bỏQ/bỏfloor; prior gain Core chưa sangCBB. Q/floor needed ởr50 | [Y50](../../docs/research/results-y50.md) |
+| Generator khác | PairIPF, forest+Gaussian, marginal transport/copula, standardlatent, forest+quantile: local hoặc pilotFAIL | [catalog](../../docs/research/generators.md) |
 
 Lịch sử trước Core — mở đúng hồ sơ khi cần, không nạp toàn archive:
 
 | Study | Cần tránh gọi là chưa thử | Link |
 |---|---|---|
-| M20 | Teacher + personalized distillation, sqrt-count trên recipe cũ | [M20](archive/docs/research/results-m20.md) |
-| N20/O20 | RealKD × syntheticfallback factorial; teacherreplay | [N20](archive/docs/research/results-n20.md), [O20](archive/docs/research/results-o20.md) |
-| P20/P21 | Ensemble/bank/stream/hybrid/serverproxy/sharedproxyweights | [P20](archive/docs/research/results-p20.md), [P21](archive/docs/research/results-p21-recovery.md) |
-| Q20/R20/V20 | Streaming/inputtargets/serverweight/reception; matchedteacherreplay; temporal localvalidation | [Q20](archive/docs/research/results-q20.md), [R/V20](archive/docs/research/results-r20-v20.md), [V20](archive/docs/research/screening-v20.md) |
-| W20/X20/C10 | Decoupled/NCKD, stepfloor, bootstrapcompression, inputbankcombos | [index07/11](archive/docs-20261107/README.md) |
-| K10/L10/H10/J10/R10 | BucketQ, KDtarget/weight/gate, synthetic10roundscreens | [tried index](docs/research/tried-methods-index.md) |
-| Legacyv1 | 66feature, Dirichlet20/50/100client; NTD/hiddenKD/FedDyn/SCAFFOLD/prox/EMA/GMM/MADE/CCVR… | [kế hoạch lịch sử](archive/docs/research/improvement-plan.md) |
+| M20 | Teacher + personalized distillation, sqrt-count trên recipe cũ | [M20](../docs/research/results-m20.md) |
+| N20/O20 | RealKD × syntheticfallback factorial; teacherreplay | [N20](../docs/research/results-n20.md), [O20](../docs/research/results-o20.md) |
+| P20/P21 | Ensemble/bank/stream/hybrid/serverproxy/sharedproxyweights | [P20](../docs/research/results-p20.md), [P21](../docs/research/results-p21-recovery.md) |
+| Q20/R20/V20 | Streaming/inputtargets/serverweight/reception; matchedteacherreplay; temporal localvalidation | [Q20](../docs/research/results-q20.md), [R/V20](../docs/research/results-r20-v20.md), [V20](../docs/research/screening-v20.md) |
+| W20/X20/C10 | Decoupled/NCKD, stepfloor, bootstrapcompression, inputbankcombos | [index07/11](../docs-20261107/README.md) |
+| K10/L10/H10/J10/R10 | BucketQ, KDtarget/weight/gate, synthetic10roundscreens | [tried index](../../docs/research/tried-methods-index.md) |
+| Legacyv1 | 66feature, Dirichlet20/50/100client; NTD/hiddenKD/FedDyn/SCAFFOLD/prox/EMA/GMM/MADE/CCVR… | [kế hoạch lịch sử](../docs/research/improvement-plan.md) |
 
 Các gain cũ không chuyển tự động sang v4/5.343xe/T3/BERT; không cộng gain ablation để đoán combo.
-Đối chiếu novelty cần đọc [papers index](papers/README.md),
-[generator primary sources](docs/research/generator-primary-sources.md): Fed-TDA gần bootstrap copula,
+Đối chiếu novelty cần đọc [papers index](../../papers/README.md),
+[generator primary sources](../../docs/research/generator-primary-sources.md): Fed-TDA gần bootstrap copula,
 federated distillation theo lớp gần Q. Chưa đánh giá novelty khoa học mới trong phiên này.
 
 ## 10. Thang thử mới và điều kiện chốt trước launch
@@ -395,7 +395,7 @@ Seed42 chỉ là screening theo yêu cầu, không kết luận robust/statistic
 
 ### Task hiện tại — Lite2 (17/11/2026)
 
-Nguồn duy nhất cho arm/luật/kết quả: [screening-lite2](docs/research/screening-lite2.md). Code: `methods/mobihet_lite.py`
+Nguồn duy nhất cho arm/luật/kết quả: [screening-lite2](../../docs/research/screening-lite2.md). Code: `methods/mobihet_lite.py`
 (bootstrap v2 `km2`; tắt = T3 bit-exact), tier 8 dòng trong `methods/mobihet_compute.py`; cùng hai file byte-identical ở `fl_veremi_bert`.
 
 - **Cơ chế:** không đổi sampling/Q/loss/lịch/protocol T3. Byte: ít thành phần mixture hơn (K6/K8), bảng biên 64 bin,
@@ -429,7 +429,7 @@ Nguồn duy nhất cho arm/luật/kết quả: [screening-lite2](docs/research/s
   Không gọi PASS_BOUNDED là toàn bộmodel/datasetđãchứngminh.
 - Source notebookđãpush giữ frozen; fix checker không trainlại hoặc đổi tolerance để tìmPASS.
   COMPLETE/exit0 có thể partial; phải đọc round/state/CM thực.
-- [scripts index](scripts/README.md) chỉ entrypoint theo study; không chạy launcher nghiên cứuđóng từ tênfile.
+- [scripts index](../../scripts/README.md) chỉ entrypoint theo study; không chạy launcher nghiên cứuđóng từ tênfile.
 - Kagglepull dùng exact `owner/slug/version`, CLIaccount-scoped; poll1200s bằng localworkerqua
   `codex-long-jobs`; tránhcollectortrùng. Job sống/owner chỉ trong hai `continue.md`, không trong brief.
 - Git/DVCpush/cleanup không suy ra từ quyền training; không xóaartifact/cache. DVCworkspacepartial
@@ -452,7 +452,7 @@ Nguồn duy nhất cho arm/luật/kết quả: [screening-lite2](docs/research/s
 
 Đã chốt pFedES cuối: seed41 BERT Macro-F1 .873799410; mean3seed .873955730±.001220923.
 [Audit receipt](https://github.com/odixe06/fl_veremi_bert/blob/main/docs/research/pfedes-final-audit.json) giữ full10metric/source/parent/state và giới hạn.
-Vận hành cũ đã [archive](archive/operations-20261116/README.md); scripts còn dùng theo [index](scripts/README.md).
+Vận hành cũ đã [archive](../operations-20261116/README.md); scripts còn dùng theo [index](../../scripts/README.md).
 
 
 ## 13. Bằng chứng mới — Lite2 hai model (snapshot 17/11)
@@ -489,14 +489,14 @@ receipt thật thay câu “pilot BERT đang chạy” trong bàn giao cũ.
 | f1_micro | .913480341 | .919983025 |
 | f1_weighted | .906307012 | .907384285 |
 
-Nguồn DAGSNet: [audit](runs/lite2-full/audit.json). BERT: [audit receipt] (`fl_veremi_bert/runs/lite2-pilot/audit.json`, repo đã xóa local, file không có trên GitHub),
+Nguồn DAGSNet: [audit](../../runs/lite2-full/audit.json). BERT: [audit receipt] (`fl_veremi_bert/runs/lite2-pilot/audit.json`, repo đã xóa local, file không có trên GitHub),
 [rounds thật] (`fl_veremi_bert/artifacts/lite2-pulls/flb-lite2-bu1-s42-r20/flb-lite2-bu1-s42-r20/rounds.jsonl`, repo đã xóa local, file không có trên GitHub).
 BERT bounded auditor kiểm CM 5.343×16×16/support/10metric, source/HP, LR, finite snapshot và đủr1–20;
 không có state2rank local trong pull này, chưa chứng minh strict private-bank resume toàn mạng.
 BERT skip r20 ≈4,94e-6, mọi client có applied step; không viết “skip0” cho BERT.
 
 **Cập nhật sau khôi phục 17/11:** Lite2 DAGSNet r50 đã audit PASS gate cũ: macro .905876977, tổng354116,304B/xe, estimator1,364×.
-[Receipt + đủ10metric](docs/research/lite2-dagsnet-r50-audit.json), [phân tích](docs/research/screening-lite2.md).
+[Receipt + đủ10metric](../../docs/research/lite2-dagsnet-r50-audit.json), [phân tích](../../docs/research/screening-lite2.md).
 Chưa biết: Lite2 BERT r50 (owner hoãn), compute thực của grouped engine; DAGSNet một seed không là xác nhận robust.
 Pilot BERT watcher đã thoát, DONE/audit có thật; chưa tìm thấy receipt launch r50 BERT trong inventory Lite2 đã đọc.
 Job/owner/bước vận hành tiếp xem bàn giao sống; brief không tạo watcher/launcher và không tự nối run.
@@ -525,7 +525,7 @@ Roster = **14 baseline + một candidate MobiHet**; T3/Lite2 dùng làm control,
 | tinyproto | 0.853375350 | 0.883464259 |
 | pfedes | 0.851079015 | 0.872820494 |
 
-Nguồn: [comparison.json](docs/research/comparison.json), trường `evidence[model][alias]`, lọc seed42.
+Nguồn: [comparison.json](comparison.json), trường `evidence[model][alias]`, lọc seed42.
 Dùng full precision khi tính hạng; không xếp từ số đã làm tròn4chữ.
 
 - Best baseline seed42: APFed DAGSNet .911900144; CANPerFL BERT .910056154.
