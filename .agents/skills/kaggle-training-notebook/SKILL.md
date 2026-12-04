@@ -144,7 +144,9 @@ projects). A long job started locally competes for RAM with everything else and 
    script ready that pulls and audits each of its kernels, and start it detached the moment the
    batch is pushed: a background poll every **20 min** (`codex-long-jobs` cadence), exact refs
    from the push ledger, on COMPLETE/ERROR pull + the project auditor + record only audited
-   endpoints. It is read-only on Kaggle: it never pushes or continues a session.
+   endpoints. **The collect includes the checkpoint** (owner 04/12/2026): the run's final state files
+   (`state*.pt`, `checkpoint-rNNN/state_rank*.pt`, config) are pulled in the same collect and sent to the
+   project's backup store; a metric-only collect is incomplete. Kaggle accounts can be lost at any time. It is read-only on Kaggle: it never pushes or continues a session.
    A final endpoint needs no agent: the collector pulls, audits, records, and the agent does no
    model polling. A session that needs **continuation** (below target, pilot, early stop) or a
    FAILED audit becomes a hand-off event sent back to the working session, whose agent then

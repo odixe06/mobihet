@@ -19,6 +19,13 @@ Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operatio
   method mobihet_* dừng ở "Q20 requires all compile gates PASS". ≈ 170 s/round. Port check loss/grad phải `import scripts.run_t3`
   trước (thay `core.local` → `local_t3` như trên Kaggle).
 - Dataset nhiều file phải hết pagination. Kaggle có thể tự giải nén zip; kiểm member path và SHA, không upload lại vì tên archive tải404.
+- Probe FLOP DT riêng FeatureBERT cần cả module gốc mà queue nạp trước khi chuyển sang runner BERT frozen. Chạy lệnh worker
+  từ source nhúng đã giải nén để bắt thiếu dependency trước khi push.
+
+## Backup GitHub Release
+
+- 02/12: khi nối upload sau reboot, đối chiếu part đã `uploaded` theo byte và SHA-256. Kiểm lại đúng asset ID và trạng thái
+  `starter` thiếu digest ngay trước khi xóa mục upload dở. Kiểm kích thước và SHA-256 từng member của gói staging trước khi tái dùng.
 
 ## Push, resume và audit
 - 24/11 chiều: `kernels list --mine --csv` có dòng placeholder `[Private Notebook]` với ref và author rỗng. Bỏ đúng dòng placeholder khi kiểm slot; vẫn đối chiếu exact ref đã push và kiểm quota live.
@@ -62,6 +69,7 @@ Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operatio
 
 - Codex dùng `codex-long-jobs`, poll Kaggle1200s bằng worker; một collector/ledger. Xác nhận running một lần rồi để completion đánh thức phiên.
 - Sau reboot kiểm PID/start identity/lock và completion marker thật; state `running` có thể stale. Notification trùng không cho phép rerun launcher.
+- Sau `codex-long-jobs start`, state có thể là `queued` trước khi worker vào `running`. Job chờ phải đợi tới `running` hoặc state kết thúc, rồi đối chiếu PID và log.
 - Watcher shell phải truyền exit lỗi collect/audit/gate; chỉ ghi `DONE` sau đủ artifact và mọi kiểm tra thành công. `echo "audit rc $?"` rồi ghi `DONE` vô điều kiện có thể che audit FAIL.
 - `setsid nohup cmd & echo $!` ghi PID của `setsid` (nó fork khi shell là group leader) ⇒ PID sai; dùng `(setsid cmd & echo $! > pid)` trong subshell
   rồi kiểm `ps -p`. Đừng dừng job bằng `pgrep -f <mẫu>` khi chính dòng lệnh chứa mẫu đó: tự giết shell (exit 144). Dừng theo PGID đã ghi.
@@ -125,3 +133,9 @@ Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/operatio
   `stopped` vì lỗi mạng tạm (09:04–09:07 hai push liền lỗi rồi tự hết).
 - 02/12: mạng tới `api.kaggle.com` rớt ngắt quãng (~1/5 kết nối, cả ngày). Pull `-j 64` gần như chắc dính một kết nối lỗi ⇒ rc 1;
   pull resumable nên collector phải tự thử lại (đã đặt ≤ 10 lần/ref). Collector/dispatcher chạy `setsid` để sống qua phiên Claude.
+
+- 03/12: kiểm RNG checkpoint theo backbone. FeatureBERT lưu `rng_cpu` và `rng_cuda` ở cả hai rank, mixed lưu `torch_rng` và `cuda_rng`. Dùng chung tên khóa làm từ chối nhầm checkpoint BERT NB R34 đã kiểm đúng round, method và HP.
+
+- 03/12: ORICO rớt kết nối giữa lúc ghi gói checkpoint mixed, báo EIO và biến mất khỏi mount. Sau khi cắm lại, kiểm mount, round/config và CRC toàn bộ shard trước khi dùng file cũ. Đóng gói vào file tạm, fsync, đọc SHA-256 rồi mới đổi tên và ghi biên nhận.
+
+- 03/12: patch notebook nối chéo chỉ chọn cell thực thi bắt đầu bằng `run = Path(`. Cell source snapshot chứa cả code builder nên phép tìm substring dò mount khớp hai cell với mixed. Kiểm mọi cell biên dịch và source snapshot giữ nguyên trước push.

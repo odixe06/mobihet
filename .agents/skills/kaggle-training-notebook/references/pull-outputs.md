@@ -208,7 +208,9 @@ state file instead of polling Kaggle itself.
 - **Poll:** every 20 min, read-only status of every non-final exact ref, a few threads, 3 attempts; `QUERY_ERROR` leaves
   the ref unchanged. Log only transitions.
 - **Terminal (COMPLETE/ERROR):** pull with `pull_kernel_output.py -j 64` into an `owner/slug`-specific directory
-  (skip checkpoints unless the next session needs them locally), run the project's auditor, and record a result row only
+  **including the checkpoint** (final `state*.pt` / `checkpoint-rNNN/state_rank*.pt` and config; per-round history and
+  compile caches may be skipped), run the project's auditor, hand the checkpoint to the backup step (verified receipt
+  before any local deletion), and record a result row only
   for an audited endpoint at its target round. A pilot passes at its own `stop_after`; a session stopped short of its
   target is marked `NEEDS_CONTINUATION` for the owner; a failed audit is marked `FAILED` with its log. Neither is retried.
   At most 2 audits at once (RAM). Cancelled refs are logged, not pulled.

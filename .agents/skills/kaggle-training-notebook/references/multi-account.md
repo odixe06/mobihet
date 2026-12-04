@@ -38,8 +38,8 @@ high-quota account is free capacity, and a run does not need its whole budget in
   [the continuation rule](../SKILL.md#shared-kernel-push-limit). Same-owner resume mounts the previous output, so no intermediate dataset is needed.
 - Cross-account chains need a private dataset for the state (8.5 GB here) and are worth it only when the same owner cannot resume soon.
 - Each extra session repeats startup; see the federated-training-speed skill, "Session startup".
-- Keep full state on the Kaggle output rather than pulling it by default, and never delete those kernel versions: pull it on demand
-  with `pull_kernel_output.py <ref> --pattern 'state(_rank1)?\.pt$'`. Only the latest round's state exists in each session output.
+- Pull the final state of every completed session in its collect (owner 04/12/2026), then back it up; never delete those kernel
+  versions. Only the latest round's state exists in each session output. A state left only on Kaggle is lost with the account.
 
 ## Concurrent owner-scoped commands
 

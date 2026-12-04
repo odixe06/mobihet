@@ -1,6 +1,6 @@
 ---
 name: repo-backup
-description: Back up Git history and DVC artifacts to the configured remotes, restore selected artifacts, and reclaim local disk after a verified backup. Use when the owner asks for a backup, artifact or Git push, DVC restore/pull, or disk cleanup (e.g. "backup", "đẩy DVC", "push git", "khôi phục dữ liệu", "dọn ổ đĩa"). A backup request never authorizes deletion.
+description: Back up Git history and DVC artifacts to the configured remotes, restore selected artifacts, and reclaim local disk after a verified backup. Use when the owner asks for a backup, artifact or Git push, DVC restore/pull, or disk cleanup (e.g. "backup", "đẩy DVC", "push git", "khôi phục dữ liệu", "dọn ổ đĩa"). Release-verified local copies are deleted per the owner's standing rule.
 model: sonnet
 ---
 
@@ -18,7 +18,7 @@ Google Drive is a legacy restore/migration source, never an upload fallback; obj
 ## Authorization and scope
 
 - Use authorization already given in the session; ask only when a necessary choice remains unresolved.
-- **Delete local data only when the owner explicitly requests cleanup.** A backup request alone never authorizes deletion;
+- **Owner standing rule (04/12/2026): a local or DVC copy verified on GitHub Releases is deleted.** Verified means every file's size and SHA-256 match a release receipt whose assets are still live with their recorded digests. Files without that match (partial `*.part`, no receipt, changed hash) stay, and so does anything a running collector, continuation or eval still reads. Any other deletion needs an explicit owner request.
   after backing up, report what could be reclaimed and stop.
 - Commit only intended files; exclude credentials, API keys and unrelated work.
 - No AI-assistant attribution. **Owner rule (30/10/2026): no `Co-Authored-By:` trailer in any commit message, ever** — this

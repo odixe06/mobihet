@@ -8,10 +8,28 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
 - Đích [draft trên odixe06/experiment](https://github.com/odixe06/experiment/releases/tag/untagged-a1fd98443308cec74429),
   tag `mobihet-dt-5k-20261202`. Asset `dt-r50-20261202-initial.csv` đã xác minh `uploaded`, 7.978 byte,
   SHA-256 `32e64025e7ab6ee1a36459a344b7c19c1a0200b0d8267395bf5e5a2869fcbd7b`.
+- 03/12 đã đối chiếu SHA-256 và kích thước của 33 asset checkpoint/manifest cho 9 endpoint R50 với GitHub.
+  Mẫu `minhtran0601/saffron-isle/1` đã tải lại và xác minh từng file.
 - Job và log tại [bàn giao](continue.md#job-đang-chạy). Phạm vi DT và G0/NB/NC 5k. Worker tải output exact version
   sau audit, giữ biên nhận local ở `runs/gen-full/release-receipts/` và manifest SHA-256 theo ref trong Release.
   Nối các part theo thứ tự trong manifest rồi giải nén `tar --zstd -xf`. Worker kiểm một lần khôi phục trực tiếp
   từ GitHub trước publish và chỉ dọn staging tạm sau khi xác minh. Pull ở `runs/gen-full/pulls/` được giữ.
+
+- 03/12 owner yêu cầu backup hai checkpoint nối phiên `nguyenminhtran060113/summit-bastion/1` R38 và
+  `takids1909/glimmer-cairnfield/1` R37. Job `mobihet-dt-mixed-release-dec03` dùng shard đã kiểm CRC từ ORICO,
+  lưu cả config, lịch sử, CM, source snapshot và manifest. Biên nhận `scope=resume-checkpoint` chỉ được ghi khi asset
+  trên draft khớp kích thước và SHA-256. R38 đã xác minh 49 file trong ba part và manifest `nguyenminhtran060113--summit-bastion--v1.json`.
+  Job `mobihet-dt-release-resume-dec03` đã dọn bản đóng gói R38 sau đối chiếu lại SHA-256. Hai shard R37 đã qua CRC, đang upload relay private. Đã dọn hai bản staging lỗi CRC, 4.682.844.794 byte. [Biên nhận](../../runs/gen-full/r37-invalid-stage-cleanup-dec03.json).
+
+## GitHub Release — runs/ của repo (04/12/2026)
+
+- Owner 04/12: backup `runs/` (gitignored, 44 GB) lên **draft** `runs-20261204` của `odixe06/mobihet` (repo public → giữ draft),
+  không theo quy chuẩn tên 5k/10k. Script `runs/github-release-20261204/backup_runs.py` (chạy tiếp được): mỗi gói = thư mục ≤ 4 GB
+  (thư mục lớn hơn tách đệ quy, file lẻ thành `_files`), quét credential từng file (file dính bị loại, ghi `flagged`),
+  SHA-256 từng file, `tar | zstd -3` cắt part 1.900 MiB, so digest GitHub rồi xóa part, upload `<gói>.manifest.json`.
+  Biên nhận `runs/github-release-20261204/receipts/`. Khôi phục: nối part theo thứ tự, `zstd -dc | tar -x` tại gốc repo.
+  Không gồm `cache/` (npy dựng lại được) và `artifacts/` (trong Git). Gồm cả state DT local chưa lên release DT:
+  `bergamot-rotunda` (mixed-case1 NB s43 R33), `snowdrop-quonset` (mixed-case1 NC s43 R49), `damask-grange` (BERT NB s41 R34).
 
 ## Đích
 
