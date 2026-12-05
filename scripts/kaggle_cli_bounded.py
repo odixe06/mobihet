@@ -30,6 +30,6 @@ from kaggle.cli import api, main  # noqa: E402
 
 sys.argv[0] = "kaggle"
 if sys.argv[1:3] == ["kernels", "push"]:
-    guard = Path.home() / ".agents/skills/kaggle-push/scripts/push_guard.py"
+    guard = Path.home() / "project/experiment/.agents/skills/kaggle-push/scripts/push_guard.py"
     runpy.run_path(str(guard))["guard_cli"](api, os.environ.get("KAGGLE_PUSH_EXPECTED_ACCOUNT"))
 main()

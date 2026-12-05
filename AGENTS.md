@@ -117,4 +117,4 @@ Trước khi chạy job nền hoặc chờ kernel, đọc skill **`codex-long-jo
   hoặc báo blocker cụ thể. Exit0/completion không thay artifact audit.
 - Chỉ hủy job khỏe khi owner yêu cầu rõ; dùng controller để hủy cả process group theo skill.
 
-- **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.
+- **Kaggle kernel push** — use the `kaggle-push` skill of repo experiment (`~/project/experiment/.agents/skills/kaggle-push/SKILL.md`) and its guarded local entry points for kernel writes. Chọn account và xem kernel nào đang chạy ở đâu bằng kernel registry của skill đó (`kernel_registry.py slots|active|show`), không quét status hàng loạt.

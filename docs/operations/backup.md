@@ -31,6 +31,11 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
   Không gồm `cache/` (npy dựng lại được) và `artifacts/` (trong Git). Gồm cả state DT local chưa lên release DT:
   `bergamot-rotunda` (mixed-case1 NB s43 R33), `snowdrop-quonset` (mixed-case1 NC s43 R49), `damask-grange` (BERT NB s41 R34).
 
+- 06/12 owner: xóa local `runs/sim-gen` (4.322 file, 24.983.174.587 byte) sau khi đối chiếu 43 gói (part + manifest live đúng digest,
+  SHA-256 từng file khớp manifest) và khôi phục thử `_files` + `mlp-C0-s42-r50` từ GitHub. Khôi phục: tải các part `runs__sim-gen__*`,
+  nối theo thứ tự, `zstd -dc | tar -x` tại gốc repo. Script `runs/github-release-20261204/verify_delete_simgen.py`, biên nhận
+  `receipts/simgen-local-deleted-20261206.json`.
+
 ## Đích
 
 - Git `https://github.com/odixe06/mobihet.git`, branch `main`.
@@ -55,7 +60,7 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
 ## Restore
 
 `dvc pull` không còn dùng được. Kết quả cũ: giải nén ZIP trên tại gốc repo (giữ đường dẫn tương đối), kiểm theo `MANIFEST.json`.
-Code, docs, metadata run nằm trong Git. Kết quả mới (GEN) nằm ở `runs/{gen-full,sim-gen,compute-gen-20261130,gen-row}/` của repo này (gitignored, chưa backup; dời từ experiment 01/12).
+Code, docs, metadata run nằm trong Git. Kết quả mới (GEN) nằm ở `runs/{gen-full,compute-gen-20261130,gen-row}/` của repo này (gitignored; dời từ experiment 01/12); `runs/sim-gen` chỉ còn trên Release `runs-20261204`.
 
 ## Quy tắc
 

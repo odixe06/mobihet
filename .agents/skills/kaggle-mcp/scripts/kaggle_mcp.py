@@ -77,7 +77,7 @@ def main(argv):
     run = lambda: Session(owner).rpc("tools/call", {"name": tool, "arguments": args})
     if tool in WRITES:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "kaggle-training-notebook/scripts"))
-        sys.path.insert(0, str(Path.home() / ".claude/skills/kaggle-push/scripts"))
+        sys.path.insert(0, str(Path.home() / "project/experiment/.agents/skills/kaggle-push/scripts"))
         import kaggle_account
         from push_guard import push_slot
         kaggle_account.saved_api_token(owner)              # raises unless the server says the token is OWNER's
