@@ -34,3 +34,10 @@ Sau khi xác nhận file đích, xóa thư mục tạm `$tmp` để lấy lại 
 ## Tải checkpoint SSD
 
 Dùng tag `archive-ssd-20261205` và tên asset trong cột `ordered_assets`. Tải bằng `gh release download archive-ssd-20261205 -R odixe06/mobihet -p "$asset" -D "$tmp"`, kiểm SHA-256 theo index, rồi chép vào đường dẫn trong cột `path`.
+
+## File chỉ có local (12/12/2026)
+
+File ngoài Git và ngoài hai Release trên (50.393 file, 2,7 GB: `artifacts/`, `evidence/`, `archive/`, ...) nằm ở draft release
+`local-only-20261212` (`mobihet-local-only-20261212.tar.zst.part000..001`, `SHA256SUMS`, danh sách `*.files.txt`).
+Khôi phục tại gốc repo: `sha256sum -c SHA256SUMS && cat mobihet-local-only-20261212.tar.zst.part* | zstd -dc | tar -x`.
+Sau bước này thư mục local đã xóa; clone lại + tải 3 Release là đủ.
