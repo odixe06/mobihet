@@ -36,6 +36,9 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
   nối theo thứ tự, `zstd -dc | tar -x` tại gốc repo. Script `runs/github-release-20261204/verify_delete_simgen.py`, biên nhận
   `receipts/simgen-local-deleted-20261206.json`.
 
+- 12/12: xóa 74 file từ 10 MiB, tổng 2.680.572.546 byte. Đối chiếu SHA-256 từng file và digest asset trên Release, tải lại một gói `runs/gen-row` và khôi phục mẫu trùng SHA-256. Tra [index và lệnh khôi phục](release-restore.md).
+- 12/12: owner duyệt xóa `cache/` (86 file, 2.034.176.868 byte) và bản sao dở trên ORICO. Mảng split do `core/data.py` tạo từ dữ liệu nguồn. Chỉ mục phiên dựng lại bằng `scripts/build_sessions.py`.
+
 ## Đích
 
 - Git `https://github.com/odixe06/mobihet.git`, branch `main`.
