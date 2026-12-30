@@ -42,8 +42,9 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
 ## Đích
 
 - Git `https://github.com/odixe06/mobihet.git`, branch `main`.
-- Git bundle `NCKH/veremi_build/mobihet/mobihet.bundle` + `backup-receipt.json` trên OneDrive (rclone mount
-  `/home/odixe/Cloud/OneDrive`); bundle đời trước ở `mobihet-legacy/`. Kiểm mount thật trước ghi. Google Drive không dùng làm fallback.
+- OneDrive không còn dữ liệu repo này (dọn 30/12/2026). Release **draft** `onedrive-20261230` của repo này giữ: ZIP kết quả DVC (2 part), ZIP `mobihet-l4-la`,
+  bundle history đời trước (`mobihet-legacy-history.bundle`), `backup-receipt.json`, compat của `mobihet-archive-veremi-v1`; kiểm bằng `SHA256SUMS`. Giữ draft vì repo public.
+  Bundle `mobihet.bundle` đã bỏ: head `c325376` có trên GitHub.
 - Repo **không còn DVC** (gỡ 26/11). Owner chỉ giữ DVC cho `experiment` và `experiment_10k_clients`.
 
 ## Gỡ DVC — 26–27/11/2026
@@ -56,7 +57,7 @@ Bản thời DVC (lô push, cleanup, hash 16–26/11): [snapshot](../../archive/
   biên nhận `runs/onedrive-l4-recovery-20261126/`.
 - 27/11: xóa 52 checkpoint `*.pt` + 4 `inductor-cache.tar` (13,3 GB) trong output cũ; danh sách
   [receipts/dvc-removal-20261127-deleted-files.tsv](receipts/dvc-removal-20261127-deleted-files.tsv). Phần còn lại (44.649 file,
-  2,42 GB: CM, metrics/history, log, csv, source snapshot) đóng gói thành `NCKH/veremi_build/mobihet/mobihet-dvc-results-20261127.zip`
+  2,42 GB: CM, metrics/history, log, csv, source snapshot) đóng gói thành `mobihet-dvc-results-20261127.zip` (nay ở Release draft `onedrive-20261230`; `cat …zip.part* > …zip`)
   (2.256.165.058 byte, SHA-256 `670ae8d126335374de36b4a168d000d380f4df562b35610fc4f74ec40ba9bbfc`; `MANIFEST.json` trong ZIP ghi
   SHA-256 từng file).
 

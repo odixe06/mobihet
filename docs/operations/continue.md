@@ -84,4 +84,4 @@ Roster và quota live lấy từ credential host và ledger. `tkayyy` và `trtai
 
 ## Git / backup
 
-- DVC đã gỡ khỏi repo 26/11; kết quả cũ ở ZIP OneDrive ([backup](backup.md)). Pull GEN nằm ở `runs/gen-full/pulls/`. DT và ablation đang backup riêng trên GitHub Release.
+- DVC đã gỡ khỏi repo 26/11; kết quả cũ ở ZIP trên Release draft `onedrive-20261230` ([backup](backup.md)). Pull GEN nằm ở `runs/gen-full/pulls/`. DT và ablation đang backup riêng trên GitHub Release.
